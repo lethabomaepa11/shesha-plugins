@@ -38,9 +38,18 @@
     "mustache":         { "files": ["components/scripts.md"], "kb": true, "rules": ["{{double braces}}; renders empty string on unresolved path — verify binding resolves"] },
     "alert":            { "files": ["components/inputs.md"], "kb": true },
     "validationErrors": { "files": ["components/form-shape.md"], "kb": true, "rules": ["mandatory whenever any input is required"] },
-    "subForm":          { "files": ["components/form-shape.md"], "kb": true },
+    "subForm":          { "files": ["components/actions.md"], "kb": true, "rules": ["the composition primitive — renders a standalone dataLoaderType:none child form; formSelectionMode:'name' + formId:{name,module}"] },
     "wizard":           { "files": ["components/form-shape.md"], "kb": true, "docFallback": true },
     "iconPicker":       { "files": ["components/inputs.md"], "kb": true },
+    "colorPicker":      { "files": ["components/inputs.md"], "kb": true },
+    "rate":             { "files": ["components/inputs.md"], "kb": true },
+    "slider":           { "files": ["components/inputs.md"], "kb": true },
+    "divider":          { "files": ["components/containers.md"], "kb": true },
+    "paragraph":        { "files": ["components/inputs.md"], "kb": true },
+    "autocompleteTagGroup": { "files": ["components/selectors.md"], "kb": true },
+    "editableTagGroup": { "files": ["components/selectors.md"], "kb": true },
+    "chart":            { "files": ["component-registration.md"], "kb": true, "rules": ["NOT registered on the measured 0.45 adminportal build — render one instance before designing a screen around it"] },
+    "imageAnnotation":  { "files": ["component-registration.md"], "kb": true, "rules": ["NOT registered on the measured 0.45 adminportal build — use fileUpload or image instead"] },
     "progress":         { "files": ["components/inputs.md"], "kb": true }
   },
   "topics": {
@@ -56,6 +65,12 @@
     "table-page":      { "files": ["components/data-tables.md"], "assets": ["golden/table-worklist--asset-register.json"] },
     "stat-cards":      { "files": ["components/layout.md"], "assets": ["golden/list-stat-cards--verification-campaigns-list.json", "golden/queue-stat-cards--provisional-assets-queue.json"] },
     "report-screen":   { "files": ["components/data-tables.md"], "assets": ["golden/report-screen--report-full-asset-register.json"] },
+    "display-only":    { "files": ["display-only-forms.md"], "scripts": ["factories.mjs", "push-form.mjs", "inspect-form.mjs", "clone-form.mjs"], "rules": ["no entity behind the screen -> compose with scripts/factories.mjs; skip Step 4.5 and Step 6.5; never clone an entity-bound golden seed for a display-only screen"] },
+    "pattern-library": { "files": ["display-only-forms.md", "orchestration.md"], "scripts": ["factories.mjs", "push-form.mjs"], "rules": ["a gallery/index form must be updated in place so its formId survives; push from an explicit allowlist"] },
+    "label-placement": { "files": ["components/form-shape.md"], "rules": ["AntD horizontal layout defaults labelAlign to RIGHT — choose placement explicitly; top labels need labelCol AND wrapperCol span 24"] },
+    "component-registration": { "files": ["component-registration.md"], "rules": ["KB presence is not proof a component renders — push one instance before designing a screen around an exotic component"] },
+    "canon-rulings":   { "files": ["canon-rulings.md"], "rules": ["auditors must cite a ruling id to fail anything covered here; card children author to content.id, card-id tolerated at quality severity"] },
+    "typography":      { "files": ["renderer-physics.md"], "handoff": "shesha-developer:shesha-design-system", "rules": ["no app-level font on 0.45 — font every authored text; font.type takes ONE family from a fixed enumeration; no web fonts load"] },
     "versioning":      { "files": ["version-lifecycle.md"] },
     "push":            { "files": ["api.md", "contracts.md"], "rules": ["push ledger entry required per form (see Step 7)"] },
     "verification":    { "files": ["verification.md"], "rules": ["re-fetch and diff; the 200 alone proves nothing"] },
@@ -71,6 +86,14 @@
     "400 dataContext":         { "files": ["debug.md"], "hint": "entity lacks GQL query API" },
     "404 metadata":            { "files": ["entity-binding.md"], "hint": "wrong modelType or wrong API namespace" },
     "old markup after push":   { "files": ["verification.md"], "hint": "IndexedDB cache" },
-    "mustache empty":          { "files": ["components/scripts.md", "entity-binding.md"], "hint": "unresolved path renders empty — binding smoke-test with seeded data" }
+    "mustache empty":          { "files": ["components/scripts.md", "entity-binding.md"], "hint": "unresolved path renders empty — binding smoke-test with seeded data" },
+    "buttons show ellipsis":   { "files": ["components/actions.md"], "hint": "buttonGroup missing isInline:true — items collapse into a '…' overflow menu; if still clipped WITH isInline, the ancestor container shrank (set desktop.dimensions.width)" },
+    "labels on the wrong side":{ "files": ["components/form-shape.md"], "hint": "AntD horizontal default is labelAlign:'right'; for top labels use layout:'vertical' + labelCol/wrapperCol span 24, for flush-left use labelAlign:'left' + a TIGHT labelCol.span" },
+    "component not registered":{ "files": ["component-registration.md"], "hint": "the adminportal build does not register this type (chart, imageAnnotation on the measured 0.45 build) — KB presence is not registration" },
+    "font is serif / wrong":   { "files": ["renderer-physics.md"], "hint": "no app-level font on 0.45 — the bare body falls back to Times New Roman; font every authored text via desktop.font.type (see shesha-design-system/references/typography-limits.md)" },
+    "formId changed":          { "files": ["api.md"], "hint": "delete-then-create churns the id — always GetByName then reuse the id then PUT UpdateMarkup" },
+    "heading size ignored":    { "files": ["renderer-physics.md"], "hint": "textType:'title' + level caps the size (~38px at level 1) regardless of font.size — use span/paragraph" },
+    "dev server stopped rendering": { "files": ["verification.md"], "hint": "load a known-good control form first; if it also fails the dev server is degraded (~12 browser runs) — restart it, retry once. Cold routes exceed 20s: content-marker poll + one reload" },
+    "agent never reported":    { "files": ["orchestration.md"], "hint": "agents finish work but stop before the report (2/11 authors, 6/12 auditors) — resume with SendMessage, never re-dispatch" }
   }
 }

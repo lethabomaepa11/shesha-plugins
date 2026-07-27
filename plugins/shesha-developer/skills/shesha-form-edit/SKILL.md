@@ -34,6 +34,7 @@ When invoked non-interactively (`claude -p`, a test harness, CI) or when the tas
 Match process weight to the task; **default down** when unsure:
 
 - **Small edit** (one component/prop/script/action on an existing form) → inline, Steps 1–8 only; browser check (Step 9) only if the change is visual/behavioral.
+- **Display-only screen — no entity behind it** (template pack, pattern/block library, gallery index, branded mock, landing/confirmation page) → the **factory track**: [references/display-only-forms.md](references/display-only-forms.md). Compose with `scripts/factories.mjs`, push with `scripts/push-form.mjs`. **Skip** Step 4.5 entirely (no entity, no metadata gate, no reflist gate, no prereq-checker) and skip Step 6.5 (the factories read a brand token file, so output is styled by construction). Steps 6, 7, 8, 9 still apply without exception. Detect it from the request, and confirm via `formSettings`: `modelType: null` + `dataLoaderType: "none"` + `access: null`. **Do not clone an entity-bound golden seed for these** — deleting the CRUD wiring out of one leaves residue, which is why three real runs abandoned that path.
 - **One whole form** → inline, full Steps 1–10 **including Step 6.5**, blocks/seed-first.
 - **Backend prereqs may be missing** (entity/property/reflist/API) → gate on Step 4.5 BEFORE writing form JSON.
 - **Multiple linked pages / whole app** → plan first, build in waves (create → details → table, then cross-link) per [references/orchestration.md](references/orchestration.md); track every form in `<workspace>/form-manifest.json` — later forms are where styling/verification silently drops. Fleet mode past ~3 forms; state rough cost up front. >3 forms changed → read [references/bulk-operations.md](references/bulk-operations.md) first (pilot-first mandatory; mutations via ONE `fleet-transformer`, audits via `form-auditor` fan-out).
@@ -64,7 +65,7 @@ Required: form id OR (module + name) — ask only for what's missing. Resolve na
 
 ## Step 4.5 — Entity introspection (mandatory for entity-bound forms)
 
-Skip only if `formSettings.dataLoaderType === "none"`. The full contract is **[references/entity-binding.md](references/entity-binding.md)** — read it. In one line each:
+Skip only if `formSettings.dataLoaderType === "none"` — i.e. the display-only factory track ([display-only-forms.md](references/display-only-forms.md)), which skips this step whole. The full contract is **[references/entity-binding.md](references/entity-binding.md)** — read it. In one line each:
 
 1. **Probe first**: run `scripts/backend-probe.mjs` before any hand-rolled round-trips.
 2. **Resolve `modelType` from the live `EntityConfig`** (object on 0.45, string on 0.43); never assume a namespace; note the portability rule for forms that will run on other projects.
@@ -77,14 +78,29 @@ For a NEW entity-bound form or an unverified entity this session: dispatch `shes
 
 ## Step 5 — Apply the requirements
 
-**Step 5.0 — Mandatory lookup (mechanical, not optional).** Before authoring ANY component JSON, run the retrieval router:
+**Step 5.0 — Mandatory retrieval (mechanical, not optional).** Before authoring ANY component JSON, run the router. It scores a **described problem** across every knowledge domain — you no longer need to know which reference file holds the answer:
 
 ```
-node <skill-root>/scripts/lookup.js <componentType|topic> ...      # e.g. lookup.js datatable container new-form
-node <skill-root>/scripts/lookup.js --plan <draft-form.json>       # resolve every type already in a markup file
+# the reasoning pass — run this FIRST for any new screen
+node <skill-root>/scripts/search.mjs --build "<the user's request>" --generation 0.45
+
+# targeted retrieval — a component, a topic, or a symptom in plain words
+node <skill-root>/scripts/search.mjs datatable container new-form
+node <skill-root>/scripts/search.mjs "blank cells in my datatable"
+
+# resolve every component type already present in a markup file
+node <skill-root>/scripts/search.mjs --plan <draft-form.json>
 ```
 
-It prints the exact reference files, golden assets, and always-apply rules for what you're touching — **read every file it lists before writing that component**, and record the ledger entry (below). A non-zero exit means an unknown component type: check `assets/groups/index.json` before proceeding. Knowledge exists for nearly every failure we've logged; runs fail because it wasn't retrieved — this step makes retrieval a pipeline step, not a memory test.
+`--build` emits the **build spec**: the seed archetype to clone, the blocks to compose, the theme, and every applicable rule ordered `render-killer → silent-failure → quality`, filtered to the target generation. Treat its MUST sections as the checklist for this form.
+
+`--plan` prints, per component type, the KB file plus **`versions seen`** — the empirically observed version distribution from real forms. Use it to stamp versions; a stale version silently drops the whole style block.
+
+Flags: `--domain rule,antipattern` to narrow · `--generation 0.43|0.45` to drop inapplicable rules · `--json` for machine output · `--top N`.
+
+**Read every reference file the router lists before writing that component**, and record the ledger entry (below). A non-zero exit means nothing matched: check `assets/groups/index.json` for an unknown component type, or widen the query. Knowledge exists for nearly every failure we've logged; runs fail because it wasn't retrieved — this step makes retrieval a pipeline step, not a memory test.
+
+**Data layer.** The router indexes `data/*.jsonl`, compiled by `scripts/build-data.mjs` from the component KB, golden forms, blocks, patterns, themes and the hand-authored `rules.jsonl` / `antipatterns.jsonl`. Rebuild it after regenerating the KB, running `enrich-kb.mjs`, or adding a golden form, block or theme. `scripts/lookup.js` is a deprecated shim that forwards here.
 
 **Ledger (drives the Stop-gate hook):** the moment you start authoring a form, append `{"module","form","id","status":"authored","at":"<iso>"}` to `.claude/cache/shesha-form-edit/push-ledger.json` (create `{"entries":[]}` if absent). Statuses advance at Step 7 (`pushed`) and Step 8 (`verified`); abandoned work is marked `abandoned` with a reason. The plugin's Stop hook blocks session end while any entry is unpushed/unverified.
 
@@ -106,6 +122,8 @@ The topic files (the router resolves these for you — table kept for orientatio
 | Renderer gotchas (read-only-from-versionless, code-mode hidden, anonymous forms, backend bootstrap) | [modern-renderer-gotchas.md](references/modern-renderer-gotchas.md) |
 | Detail-page structure/nav anatomy · page layout patterns | [detail-page-pattern.md](references/components/detail-page-pattern.md) · [layout.md](references/components/layout.md) |
 | Form quality floor + grading | [form-quality.md](references/form-quality.md) |
+| **Settled canon rulings — auditors must cite a ruling id to fail anything covered** | [canon-rulings.md](references/canon-rulings.md) |
+| Is this component actually registered in the target build? | [component-registration.md](references/component-registration.md) |
 | Navigation/menu wiring | [navigation-menu.md](references/navigation-menu.md) |
 | **Visual styling / appearance** | do NOT read during a structural build — `Skill(shesha-developer:shesha-design-system)` |
 
@@ -147,7 +165,7 @@ Skill(skill="shesha-developer:shesha-design-system", args="apply the default she
 
 **This pass hands the styled markup back to you — it is not the end of the task.** `shesha-design-system` runs here as an in-context step, so its closing line ("returning the styled markup for the push step") is a *handback into Step 7*, not task completion — it is easy to mistake that phrasing for "done" and exit with a validated file that was never pushed (a real failure mode: a form that only ever existed on disk). A validated JSON file is scaffolding; the form does not exist until Step 7 pushes it. So: after styling, **control continues to Step 7 — always.**
 
-Merge the returned styled JSON so Step 7 stays ONE push; re-run Step 5.5 on the merged result. Never asks a question (headless-safe); only `--no-style` skips it. Exempt: small edits, and orchestrator runs (its styling step owns appearance). A named brand supersedes this with the explicit design-system handoff — same mechanism, different token file.
+Merge the returned styled JSON so Step 7 stays ONE push; re-run Step 5.5 on the merged result. Never asks a question (headless-safe); only `--no-style` skips it. Exempt: small edits, orchestrator runs (its styling step owns appearance), and the **display-only factory track** (`scripts/factories.mjs` reads the brand token file, so its output is already styled — it clears `validate-styledness.js` by construction). A named brand supersedes this with the explicit design-system handoff — same mechanism, different token file.
 
 ## Step 7 — Push
 

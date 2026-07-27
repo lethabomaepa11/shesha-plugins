@@ -33,6 +33,16 @@ A form looks "cheap" when only one layer is done (AntD still default-blue, or no
 
 General Shesha conventions every recipe respects (light-mode; scale-by-surface type with a 14px dense default; weight-by-role 400/500/600; surface elevation = hairline **+ subtle card shadow**; splits are flex rows sized via `dimensions.width`, never `columns`; sentence-case labels; semantic-colour-for-status-only): [references/shesha-design-standards.md](references/shesha-design-standards.md).
 
+**Retrieve before reading.** The layout patterns and component recipes below are also compiled into a queryable data layer — describe the element or the symptom instead of picking a file:
+
+```
+node <form-edit-root>/scripts/search.mjs --domain pattern,recipe "table header row"
+node <form-edit-root>/scripts/search.mjs "datalist cards overlap scroll arrows"
+node <form-edit-root>/scripts/search.mjs --build "<request>" --generation 0.45   # anatomy + recipes for the whole screen
+```
+
+`pattern` rows carry the measured anatomy (`kind: anatomy | principle | grade`, plus `brandIndependent` — false means resolve the value from the active token file). `recipe` rows carry the v7 shape, its gotchas, and the paired block + style overlay. Both are hand-maintained in `shesha-form-edit/data/{patterns,recipes}.jsonl`; the prose files below remain the source of record.
+
 **The canonical build style — measured layout/component anatomy (brand-independent):** [references/default-layout-patterns.md](references/default-layout-patterns.md). Page anatomy, the table look (44px uppercase headers, divider-only rows, ghost Add), item-list cards, flat hairline cards with header strips, form label conventions, detail record bars/KIB/tabs, button/chip anatomy, modals, and the "clean lines" rules. Every styling pass builds to these shapes regardless of brand — the brand tokens only recolour them.
 
 ## Shesha-specific gotchas
@@ -43,6 +53,8 @@ General Shesha conventions every recipe respects (light-mode; scale-by-surface t
 
 - **v7 style-block shapes** (border / background / font / dimensions / shadow / stylingBox, per `desktop`/`tablet`/`mobile`), the **5-channel precedence** (including the legacy `style` JS-string footgun that overrides everything), and where each channel lands in the DOM: [styling-mechanics.md](references/styling-mechanics.md). (These moved here from `shesha-form-edit` — appearance is this skill's job.)
 - **Capability matrix** — which channel actually RENDERS per component, measured live and version-stamped: [capability-matrix.md](references/capability-matrix.md). **Never author a style on a channel the matrix marks `no-op`.**
+- **Typography limits — read before choosing ANY font value or promising a brand typeface:** [typography-limits.md](references/typography-limits.md). No web fonts load; `font.type` takes ONE family from a fixed 17-name enumeration (only serifs: Times New Roman, Georgia, Palatino, Garamond); on 0.45 there is **no app-level font**, so the portal body falls back to Times New Roman and every authored `text` must carry its own `font.type`. Includes the audit of the shipped themes (`requirements-studio`'s Inter never renders) and the `customStyle` code-mode channel for `letterSpacing`/`textTransform`.
+- **Is this component styleable at all? Read `observed.styleBlockRate`, NOT `hasStandardAppearance`.** The KB's `hasStandardAppearance` is source-derived and badly understates reality — measured against 283 real forms, **46 components carry v7 style blocks while only 6 are flagged `true`**. `text` (98% of 1,099 instances), `card` (99%), `subForm` (100%), `buttonGroup` (85%), `dropdown` (84%) and `refListStatus` (73%) are all flagged `false`. Treating that boolean as authoritative means skipping components that are styled in nearly every real form. The observed layer is written by `shesha-form-edit/scripts/enrich-kb.mjs`; query it with `node shesha-form-edit/scripts/search.mjs <component>`. Provenance is in `assets/components-kb/_observed-meta.json`. `styleBlockRate` proves what authors *write*; the capability matrix proves what the renderer *honours* — check the matrix before concluding a channel works.
 - **Sizing flex-split children: use `desktop.dimensions.width`** (calc / % / px) — it reaches the container's OUTER div. Per-child `customStyle:{flex:…}` is **inert** for outer sizing (it lands on the inner div). A flex container MUST set `display:"flex"` or `flexDirection` is ignored. Splits are flex `container` rows, **never** the `columns` component (firm project rule).
 
 ## Non-negotiables

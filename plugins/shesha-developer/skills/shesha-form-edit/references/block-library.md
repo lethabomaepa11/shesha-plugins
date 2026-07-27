@@ -16,7 +16,7 @@ Some also carry a `$rowTemplate` (a separately-published Table-type row form).
 | Block | Archetype | Builds | Key `$slots` | Key `$bindings` |
 |---|---|---|---|---|
 | `flex-split-main-rail` | record-detail | The body split: one flex `container` (row, gap 16) with a fill `main` column + a fixed 332px `rail` column. The clean fixed/`calc` idiom — never `columns`. | `main`, `rail` | none (pure structure) |
-| `page-header-band` | record-detail | In-page detail title band: breadcrumb + title row (title text + status chip on the left, Edit/Save/Cancel buttonGroup on the right). NOT the global header form. | `titleText`, `statusChip`, `actionItems`, `breadcrumbContent` | title content, status `propertyName` + reflist id, actions width `calc` |
+| `page-header-band` | record-detail | In-page detail title band: breadcrumb + title row (title text + status chip on the left, Edit/Save/Cancel buttonGroup on the right). NOT the global header form. **Ships a coloured fill (`solidBackground`) — opt-in brand chrome, NOT the page-header default; see [canon-rulings.md](canon-rulings.md) R2.** | `titleText`, `statusChip`, `actionItems`, `breadcrumbContent` | title content, status `propertyName` + reflist id, actions width `calc` |
 | `meta-strip` | fragment | A horizontal strip of label/value meta cells (MODULE / RELEASE / VIEW TYPE …) under a header. | `cells`, `cell.label.text`, `cell.value.text` | each cell value `propertyName`/content |
 | `card-with-header-strip` | fragment | A white card (radius 12, hairline, soft shadow) with a tinted header strip (title + optional count badge) over a padded body. | `header`, `body` | header text, count badge expression |
 | `rail-panel` | list | A count-badged rail card for a linked collection: title + count + inline `+` add link over a datalist bound to its own `dataContext`. | `title.text`, `count.badge.text`, `add.button.label`, `datalist` | dataContext entityType/endpoint, datalist `formId`, add `formId`, onSuccess owner |
@@ -37,7 +37,7 @@ Some also carry a `$rowTemplate` (a separately-published Table-type row form).
 Compose from blocks — **never** copy a 25K-line seed and edit it down.
 
 1. **Map** each blueprint `layout-tree` node to a block (use `$archetype` + the catalogue above).
-   Body split → `flex-split-main-rail`; title band → `page-header-band`; each rail collection →
+   Body split → `flex-split-main-rail`; title band → `page-header-band` **only when the design asks for a coloured band** (otherwise the canon default: in-canvas `h1` on a list page, hairline record bar on a detail page — R2); each rail collection →
    `rail-panel` (+ `dashed-add-button`); attribute rows → `rail-label-value-row`; the wide list →
    `requirement-datalist-row` (host + row template).
 2. **Insert** the block's `subtree` into the parent's named `$slot` (the `$slots` map gives the

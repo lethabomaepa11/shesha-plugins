@@ -2,6 +2,8 @@
 
 Part 1 is the terse always-on floor: build it into EVERY form from the first component and walk it again as the **pre-push gate**. Part 2 carries the rationale, silent-failure symptoms and edge cases — read it when a floor check is ambiguous or when auditing/grading a form (any Shesha QA process grades against exactly these properties). Deeper refs: [components/by-datatype.md](components/by-datatype.md) · [components/edit-mode.md](components/edit-mode.md) · [debug.md](debug.md) · [verification.md](verification.md).
 
+> **Auditors: read [canon-rulings.md](canon-rulings.md) before issuing any `fail`.** Questions settled there (card slot `parentId`, coloured header bands) are capped at `quality` severity — two auditors previously reached opposite verdicts on the same markup and nearly triggered a 119-file re-stamp. A `fail` on a pattern a ruling marks *tolerated* is itself the defect. If you disagree with a ruling, say so in the report and cite the ruling id; do not silently re-grade it.
+
 ## Part 1 — the floor
 
 ### Functional

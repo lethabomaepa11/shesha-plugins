@@ -48,6 +48,23 @@ Do **not** wire a custom loader/submitter endpoint just because one exists — f
 - `formSettings.layout`: `"horizontal"` (default — labels left of inputs) | `"vertical"` (labels above). Setting `"inline"` rarely produces what users expect; use a `container` with horizontal direction instead.
 - Empty form is `{ "components": [], "formSettings": { "modelType": "..." } }`. Don't push `null` or `""`.
 
+### Label placement — pick this deliberately, the default surprises people
+
+In `horizontal` layout AntD defaults `labelAlign` to **`right`**, so labels sit right-aligned hard against their inputs with a ragged left edge. That is the AntD default, not a bug — but it is rarely what "labels on the left" means to whoever asked. Decide explicitly:
+
+| Want | Set |
+|---|---|
+| **Labels above the field** — cleanest for create/edit forms, no alignment problem to solve | `formSettings.layout: "vertical"` **and** `labelCol`/`wrapperCol` `span: 24` |
+| Labels beside the field, text flush **left** | `labelAlign: "left"` **and a tight `labelCol.span` (6–8)** — with a wide span, left-align throws the label to the far page edge |
+| Labels beside the field, right-aligned against the input (AntD default) | leave `labelAlign` unset |
+
+Two traps that produce "the labels look wrong":
+
+- **Top labels need `span: 24` on BOTH `labelCol` and `wrapperCol`.** Leaving a narrow span (e.g. 6) with vertical layout wraps even short labels — measured: `First name` breaking across two lines.
+- **`labelCol` is only honoured at `formSettings` level** — a field-level `labelCol` is ignored, though field-level `labelAlign` *is* honoured (`renderer-physics.md`).
+
+**Scope note:** on a **detail-page two-column grid**, right-alignment is the canon and `labelAlign:"left"` on a full-width field is specifically wrong — it pushes the label to the page edge and breaks the grid. Use the 50%-left-column fix there instead: [detail-page-pattern.md](detail-page-pattern.md). The table above governs create/edit forms; the detail grid has its own rule.
+
 ---
 
 ## Component skeleton

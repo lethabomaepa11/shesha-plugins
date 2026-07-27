@@ -54,6 +54,8 @@ Shesha's card component — a bordered, rounded, optionally-shadowed white box. 
 
 When walking the tree: recurse into both `header.components` and `content.components`. When updating ids: both slots' nested `id` keys must be regenerated coherently with their children's `parentId`.
 
+**Which id do those children take as `parentId`?** The slot's — `content.id`, not the card's id. This is unanimous across the golden corpus (28/28 cards) and is what the designer emits. The card's own id also renders correctly and existing forms using it are **not** defects to re-stamp — the full ruling, including why `content.id` is nonetheless the only shape proven safe through a designer round-trip, is [canon-rulings.md](../canon-rulings.md) **R1**. Auditors: R1 caps this at `quality` severity; never fail it.
+
 The card's outer width defaults to its parent's width. To constrain it, set `desktop.dimensions.maxWidth` on the card itself, or wrap it in a fixed-max-width inner container.
 
 ---

@@ -116,6 +116,30 @@ Never silently retry the same push. Never report success without steps 5–7 pas
 
 **Browser wait budget (mandatory):** no scripted wait may exceed **20 s**, and every wait loop needs an explicit deadline + timeout branch that captures evidence (screenshot + console) and moves on. One retry of a failed navigation/wait is allowed, then report. Never wrap an unbounded `while` in `evaluate` — a hung evaluate stalled a live run 11 minutes on a wait scripted "for 15 s". If the frontend is recompiling (dev-server), detect it (page shows the compile overlay / navigation hangs) and report "frontend compiling — verification deferred" rather than waiting it out.
 
+**Cold routes legitimately exceed the budget — do not raise the cap.** A first-ever load of a dynamic form can sit in "Initializing…" for **over 20 s**, and a heavy page (dashboard, many-column table) for **60 s+** on a cold route; subsequent loads are fast. A single blind 60 s wait is still forbidden — it is indistinguishable from a hang. The pattern instead:
+
+1. Poll for a **content marker** (a heading string, a known cell value, a component selector) on a short interval with an explicit deadline ≤ 20 s.
+2. On deadline, **reload once** and poll again — a cold route usually resolves on the second attempt.
+3. Still nothing → report `NOT visually verified — <route> did not render within <n>s (cold route or degraded dev server, see §7)`.
+
+Sequence cold routes deliberately: load the heaviest page first, or warm each route once before the measuring pass, so the expensive wait happens once rather than inside every assertion.
+
+---
+
+## 7. Is it the form, or is the environment degraded?
+
+The adminportal Next.js **dev server degrades under sustained browser automation** — measured: after roughly **12 back-to-back runs** it could no longer compile and serve heavy pages within any reasonable wait. In that state good forms look broken, and reporting them "not visually verified" is a false negative that costs a re-verification pass.
+
+**Always run the control test before blaming your own forms:**
+
+1. Load a **known-good control form** — one that rendered earlier in this same session (not one of the forms under test).
+2. **Control also fails** → the environment is degraded, not your markup. Restart the dev server (`cd adminportal && npm run dev`), then retry the failing form **once**.
+3. **Control renders, your form doesn't** → it is your form. Go to [debug.md](debug.md) and §6.
+
+This is the browser-level twin of §5: prove the environment before editing markup. Record which branch you took in the run report — "verified after dev-server restart" and "not verified, dev server degraded" are different outcomes and neither is "done".
+
+State the control form and its result whenever you report a render failure. A render failure with no control test is not a diagnosis.
+
 ---
 
 ### Worked examples (compressed)

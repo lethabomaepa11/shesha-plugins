@@ -25,10 +25,17 @@ const file = process.argv[2];
 if (!file) { console.error('usage: node validate-guardrails.js <form.json> [entity-metadata.json]'); process.exit(2); }
 
 let root = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
-// Accept a full form object, a GetJson envelope, or a stringified markup wrapper.
+// Accept a full form object, a GetJson envelope, or a markup wrapper — `markup` may be a
+// stringified form OR an already-parsed object (the shape assets/golden/*.json uses; treating
+// only the string case meant every golden form walked an empty tree and reported a false 0-fail).
 if (typeof root.markup === 'string') root = JSON.parse(root.markup);
+else if (root.markup && typeof root.markup === 'object' && !Array.isArray(root.markup)) root = root.markup;
 if (root.result && (root.result.markup || root.result.components)) {
   root = typeof root.result.markup === 'string' ? JSON.parse(root.result.markup) : root.result;
+}
+if (!Array.isArray(root.components)) {
+  console.error(`ERROR: no top-level components array found in ${file} — nothing was validated. Check the wrapper shape.`);
+  process.exit(2);
 }
 
 // Optional entity metadata (arg 2): a cached Metadata/GetProperties response — a direct property
@@ -165,6 +172,9 @@ function walkTree(nodes, parentType) {
       walkItems(node.items, ctx);
       if (ctx.primaries > 1) add('fail', 'multi-primary', label(node), `buttonGroup has ${ctx.primaries} primary buttons — exactly one primary per action zone`);
       if (ctx.hasSubmit && ctx.primaries === 0) add('fail', 'no-primary', label(node), 'buttonGroup contains Submit but no buttonType:"primary" item');
+      if (node.isInline !== true && Array.isArray(node.items) && node.items.length > 0) {
+        add('fail', 'buttongroup-not-inline', label(node), 'buttonGroup missing isInline:true — items render as a collapsed "…" overflow menu instead of a button row (set in 100% of observed instances)');
+      }
     }
 
     if (t === 'dataContext' || t === 'datatableContext') {

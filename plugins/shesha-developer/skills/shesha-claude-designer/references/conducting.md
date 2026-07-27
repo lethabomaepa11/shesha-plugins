@@ -42,6 +42,18 @@ A dispatched agent does NOT read this skill — the dispatch prompt is its only 
 
 Omit any of these and the agent re-picks a shell, re-authenticates, or pushes/styles out of contract — the observed failure modes.
 
+### Collecting a dispatch — an agent without a report is not done
+
+Dispatched agents routinely **finish the work but stop before emitting their final report** (measured: 2 of 11 authoring agents in one run, 6 of 12 auditors in another). Nothing errors; only the report is missing. A conductor that reads "the agent ran" as "the screen is built" then gates, styles and reports on work it never received.
+
+Per dispatch, before advancing the screen past Step 4a:
+
+1. Confirm a returned report that **matches the Contract A return list** (module + name + id, version-profile facts, resolved modelType, pushed/published state, structural-integrity confirmation).
+2. Missing or partial → **`SendMessage` to resume that agent** (context intact, one turn) — never re-dispatch, which discards the markup and pays twice.
+3. A screen whose agent never reported is `blueprint: not built` in the Step 6 summary, not silently omitted.
+
+Same discipline one level down inside `shesha-form-edit`: `references/orchestration.md`.
+
 ## Fan-out map (the parallel axis is the SCREEN)
 
 | Stage | Mode | Why |

@@ -65,6 +65,30 @@ One final agent (or do it inline): aggregate the verdicts; use ONLY the data pro
 
 ---
 
+## Agents stop early — verify a returned report for every dispatch
+
+Dispatched agents **finish their work but stop before emitting their final report** at a rate too high to ignore: measured **2 of 11** `form-author` agents in one run, and **6 of 12** `form-auditor` agents in an earlier one. The failure mode persists across agent types and across runs where the previous incident was already in the brief.
+
+This is dangerous because it looks like success. The agent did the work; nothing errored; only the report is missing — and a dispatcher that treats "the agent ran" as "the agent delivered" writes manifest flags for work it never saw.
+
+**For every dispatch, before treating it as done:**
+
+1. Confirm a final report came back **and that it matches the output contract** in the dispatch prompt.
+2. No report → **resume with `SendMessage`**, not a fresh dispatch. The agent's context is intact, so a resume costs one turn; a re-dispatch throws the work away and pays for it twice.
+3. Only then update `form-manifest.json`.
+
+**An agent without a returned report is not done.** Absence of error is not evidence of completion — the same rule as §1's "the 200 alone proves nothing", one level up.
+
+## Output-directory hygiene — push from an allowlist, never a glob
+
+Authoring agents write **non-form files into the forms output directory** — evidence dumps, notes, swap logs (measured twice, in consecutive runs, the second time with the first incident documented in the agent's brief). Instructing agents not to is necessary and demonstrably not sufficient.
+
+So the push step **must** operate on an explicit allowlist of files it planned to push, never on a directory glob. This is what caught both incidents; it is a required gate, not defence-in-depth you can skip when the run looks clean.
+
+Corollary for audits: a file in the output directory that isn't in the manifest is a defect to report, not a form to push.
+
+---
+
 ## Cost guidance — when fan-out pays
 
 | Situation | Do |

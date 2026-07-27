@@ -17,6 +17,18 @@ The default container for a form's actions. One `buttonGroup` holds every action
 each item carries its own `actionConfiguration`. `buttonAction` is the shorthand the designer
 uses; `actionConfiguration.actionName`/`actionOwner` is what executes.
 
+> **`isInline: true` is effectively mandatory — omit it and your buttons collapse into an ellipsis.**
+> Without it the buttonGroup renders its items as a collapsed overflow menu (a `…` / dropdown
+> trigger) instead of a row of buttons. The symptom is "my Save/Back buttons aren't showing, there's
+> just a `…`" — the items are all present and correctly wired, so nothing in validation or the API
+> round-trip flags it. It is set in **100% of 193 buttonGroup instances** across the observed
+> corpus: treat it as part of the required shape, not an option.
+>
+> If buttons still clip **with** `isInline: true`, the container is too narrow — the group is in a
+> flex child that shrank. Give the ancestor an explicit `desktop.dimensions.width` rather than
+> letting it shrink to content (`renderer-physics.md`: `dimensions` is the only channel reaching a
+> container's outer div), or shorten labels / drop icons. Do not "fix" it by removing `isInline`.
+
 ```json
 {
   "id": "<uuid>",

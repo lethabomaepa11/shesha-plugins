@@ -1,7 +1,8 @@
 {
   "_meta": {
-    "version": 3,
-    "generated": "2026-05-22T08:44:41.645Z"
+    "version": 4,
+    "generated": "2026-05-22T08:44:41.645Z",
+    "note": "This map is the authoring allowlist — a component absent here is skipped by authoring agents even when assets/components-kb/<type>.json exists and the component renders. v4 added autocompleteTagGroup, editableTagGroup, divider, datatableContext, paragraph (all five were excluded by this gate alone, costing ~4 usable components in one measured run). Audit against components-kb/ when agents report an unresolvable type."
   },
   "groupFiles": [
     "base.json",
@@ -31,6 +32,7 @@
     "link": "data-display",
     "statistic": "data-display",
     "text": "data-display",
+    "paragraph": "data-display",
     "validationErrors": "data-display",
     "barChart": "data-display",
     "lineChart": "data-display",
@@ -39,6 +41,8 @@
     "address": "advanced",
     "addressInput": "advanced",
     "autocomplete": "advanced",
+    "autocompleteTagGroup": "advanced",
+    "editableTagGroup": "advanced",
     "colorPicker": "advanced",
     "iconPicker": "advanced",
     "htmlRender": "advanced",
@@ -65,6 +69,7 @@
     "childTable": "tables-and-lists",
     "datatable.filter": "tables-and-lists",
     "card": "layout",
+    "divider": "layout",
     "collapsiblePanel": "layout",
     "columns": "layout",
     "container": "layout",
@@ -77,6 +82,7 @@
     "wizard": "layout",
     "subForm": "layout",
     "menuList": "layout",
-    "dataContext": "tables-and-lists"
+    "dataContext": "tables-and-lists",
+    "datatableContext": "tables-and-lists"
   }
 }

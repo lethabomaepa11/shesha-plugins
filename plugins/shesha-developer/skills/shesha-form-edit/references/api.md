@@ -249,7 +249,31 @@ curl -s -X POST "$BASE_URL/api/services/Shesha/FormConfiguration/Create" \
   }'
 ```
 
-To resolve `moduleId`, query `GET /api/services/Shesha/Module/GetAll` with bearer token and pick the module by `name`.
+To resolve `moduleId`, query `GET /api/services/app/Module/GetAll` with bearer token and pick the module by `name`. **The `app` namespace is correct here — `Shesha/Module/GetAll` 404s.** If a later `Create` returns `"There is no entity Module with id"`, the backend restarted and the id changed — re-fetch it.
+
+---
+
+## 7.5 Create-or-update in place — never churn the formId
+
+**The formId is a public identifier.** Gallery/index rows, menu items, `subForm` references by id, saved links, and anything a user has copied all point at it. Re-creating a form mints a new id and silently breaks every one of them.
+
+So the push path for "make this form match X" is **always** create-or-update-in-place, never delete-then-create:
+
+```
+GetByName(module, name)
+  ├─ found    → reuse its id → PUT UpdateMarkup          # id preserved
+  └─ 404      → POST Create → PUT UpdateMarkup           # brand-new id
+```
+
+`Delete` + `Create` produces a working form with a **different** id — the markup is right and the wiring around it is broken, which is far harder to spot than a failed push. Measured: it breaks gallery links.
+
+Verb discipline (ABP conventions — getting these wrong returns `405`, not a helpful message):
+
+| Operation | Verb |
+|---|---|
+| `Create` | `POST` |
+| `UpdateMarkup` | **`PUT`** |
+| `Delete` | `DELETE` |
 
 ---
 
