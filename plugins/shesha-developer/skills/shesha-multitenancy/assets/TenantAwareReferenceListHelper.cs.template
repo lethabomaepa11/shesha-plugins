@@ -1,0 +1,110 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Abp.Domain.Uow;
+using Shesha.Domain;
+using Shesha.Services;
+using Shesha.Services.ReferenceLists.Dto;
+
+namespace {{MODULE_NAMESPACE}}.MultiTenancy
+{
+    /// <summary>
+    /// Makes reference-list ITEMS shared across all tenants.
+    ///
+    /// <para>
+    /// Shesha's <see cref="ReferenceListItem"/> implements <c>IMayHaveTenant</c> (column
+    /// <c>frwk.reference_list_items.tenant_id</c>), so with multi-tenancy enabled ABP's
+    /// <c>MayHaveTenant</c> filter restricts a tenant session to <c>tenant_id = &lt;its own id&gt;</c>
+    /// only — host (null-tenant) items are NOT visible. Every reference-list item in this database is
+    /// host-owned (tenant_id null), so dropdowns/refList lookups come back EMPTY for every tenant
+    /// user while the host sees them. Reference lists are shared application configuration (identical
+    /// for every tenant), so the items must be visible to all tenants.
+    /// </para>
+    /// <para>
+    /// The framework <see cref="ReferenceListHelper"/> is the single read path for reference-list items
+    /// (the dropdown <c>ConfigurationItem/GetCurrent</c> endpoint resolves items through
+    /// <c>ReferenceListManager.MapToDtoAsync -&gt; IReferenceListHelper.GetItemsAsync</c>, and server-side
+    /// display-text / export resolution goes through the same helper). This decorator wraps every read
+    /// in <c>DisableFilter(MayHaveTenant)</c> so the underlying item query returns the host items for any
+    /// session. Because the framework item cache is per-tenant, this ensures each tenant's cache
+    /// partition is populated with the full host item set regardless of which caller fills it first.
+    /// </para>
+    /// <para>
+    /// Registered as the default <see cref="IReferenceListHelper"/> in
+    /// <c>{{MODULE_NAME}}WebCoreModule.Initialize</c>; the inner concrete
+    /// <see cref="ReferenceListHelper"/> is injected by its concrete type (registered <c>WithService.Self</c>
+    /// by ABP convention) so there is no self-resolution loop, and its singleton caches + cache-invalidation
+    /// event handlers continue to work unchanged. A backend restart (clearing the in-memory item cache) is
+    /// required after deploying this for previously-cached empty partitions to refill.
+    /// </para>
+    /// </summary>
+    public class TenantAwareReferenceListHelper : IReferenceListHelper
+    {
+        private readonly ReferenceListHelper _inner;
+        private readonly IUnitOfWorkManager _unitOfWorkManager;
+
+        public TenantAwareReferenceListHelper(ReferenceListHelper inner, IUnitOfWorkManager unitOfWorkManager)
+        {
+            _inner = inner;
+            _unitOfWorkManager = unitOfWorkManager;
+        }
+
+        private T WithoutTenantFilter<T>(Func<T> func)
+        {
+            var uow = _unitOfWorkManager.Current;
+            if (uow == null)
+                return func();
+
+            using (uow.DisableFilter(AbpDataFilters.MayHaveTenant))
+            {
+                return func();
+            }
+        }
+
+        private async Task<T> WithoutTenantFilterAsync<T>(Func<Task<T>> func)
+        {
+            var uow = _unitOfWorkManager.Current;
+            if (uow == null)
+                return await func();
+
+            using (uow.DisableFilter(AbpDataFilters.MayHaveTenant))
+            {
+                return await func();
+            }
+        }
+
+        // --- Item reads: must span all tenants (these touch ReferenceListItem / IMayHaveTenant) ---
+
+        public Task<List<ReferenceListItemDto>> GetItemsAsync(Guid refListId)
+            => WithoutTenantFilterAsync(() => _inner.GetItemsAsync(refListId));
+
+        public Task<List<ReferenceListItemDto>> GetItemsAsync(ReferenceListIdentifier refListId)
+            => WithoutTenantFilterAsync(() => _inner.GetItemsAsync(refListId));
+
+        public List<ReferenceListItemDto> GetItems(ReferenceListIdentifier refListId)
+            => WithoutTenantFilter(() => _inner.GetItems(refListId));
+
+        public string? GetItemDisplayText(ReferenceListIdentifier refListId, long? value)
+            => WithoutTenantFilter(() => _inner.GetItemDisplayText(refListId, value));
+
+        public List<ReferenceListItemDto> DecomposeMultiValueIntoItems(ReferenceListIdentifier refListId, long? value)
+            => WithoutTenantFilter(() => _inner.DecomposeMultiValueIntoItems(refListId, value));
+
+        // --- List-definition reads (frwk.reference_lists has no tenant column) + cache mgmt: plain delegation ---
+
+        public Task<ReferenceList> GetReferenceListAsync(ReferenceListIdentifier refListId)
+            => _inner.GetReferenceListAsync(refListId);
+
+        public ReferenceList GetReferenceList(ReferenceListIdentifier refListId)
+            => _inner.GetReferenceList(refListId);
+
+        public Task<Guid?> GetListIdAsync(ReferenceListIdentifier refListId)
+            => _inner.GetListIdAsync(refListId);
+
+        public Guid? GetListId(ReferenceListIdentifier refListId)
+            => _inner.GetListId(refListId);
+
+        public Task ClearCacheAsync()
+            => _inner.ClearCacheAsync();
+    }
+}

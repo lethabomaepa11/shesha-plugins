@@ -1,0 +1,80 @@
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Abp.Dependency;
+using Abp.Domain.Entities;
+using Abp.Runtime.Session;
+using NHibernate.Event;
+
+namespace {{MODULE_NAMESPACE}}.MultiTenancy
+{
+    /// <summary>
+    /// Stamps <c>TenantId = AbpSession.TenantId</c> on every <see cref="IMayHaveTenant"/> entity that
+    /// is being inserted with a null <c>TenantId</c> while a tenant is on the session.
+    ///
+    /// Shesha's NHibernate stack has NO write-side tenant stamping — its interceptor
+    /// (<c>SheshaNHibernateInterceptor</c>) only sets Id / CreationTime / CreatorUserId, and there is
+    /// no abp.nhibernate package, so ABP's EF-style auto-set never runs. Without this listener,
+    /// IMayHaveTenant rows persist with null TenantId (host) and become invisible to their own tenant.
+    /// Host-context inserts (session TenantId null) are left null intentionally — that is the correct
+    /// behaviour for IMayHaveTenant.
+    ///
+    /// NHibernate listeners are singletons, so <see cref="IAbpSession"/> (itself a singleton whose
+    /// TenantId is computed per-call from the ambient request) is resolved per-call from the container,
+    /// mirroring <c>SheshaNHibernateInterceptor</c>. Both the entity property AND <c>event.State[]</c>
+    /// must be set, or the value is dropped from the INSERT — the same pattern Shesha uses for
+    /// CreationTime / CreatorUserId.
+    /// </summary>
+    public class TenantIdPreInsertListener : IPreInsertEventListener
+    {
+        private const string TenantIdProperty = nameof(IMayHaveTenant.TenantId);
+
+        private readonly IIocResolver _iocResolver;
+
+        public TenantIdPreInsertListener(IIocResolver iocResolver)
+        {
+            _iocResolver = iocResolver;
+        }
+
+        public bool OnPreInsert(PreInsertEvent @event)
+        {
+            if (@event.Entity is not IMayHaveTenant tenantEntity)
+                return false;
+
+            // Never overwrite an explicitly-set tenant; host rows legitimately stay null.
+            if (tenantEntity.TenantId != null)
+                return false;
+
+            var session = _iocResolver.IsRegistered(typeof(IAbpSession))
+                ? _iocResolver.Resolve<IAbpSession>()
+                : NullAbpSession.Instance;
+            try
+            {
+                var tenantId = session.TenantId;
+                if (tenantId == null)
+                    return false; // host context — leave TenantId null
+
+                // 1) Mutate the entity instance.
+                tenantEntity.TenantId = tenantId;
+
+                // 2) REQUIRED: also mutate the state snapshot NHibernate persists for this INSERT,
+                //    otherwise the property change is ignored.
+                var index = Array.IndexOf(@event.Persister.PropertyNames, TenantIdProperty);
+                if (index >= 0)
+                    @event.State[index] = tenantId;
+            }
+            finally
+            {
+                if (!ReferenceEquals(session, NullAbpSession.Instance))
+                    _iocResolver.Release(session);
+            }
+
+            return false; // false = do not veto the insert
+        }
+
+        public Task<bool> OnPreInsertAsync(PreInsertEvent @event, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(OnPreInsert(@event));
+        }
+    }
+}

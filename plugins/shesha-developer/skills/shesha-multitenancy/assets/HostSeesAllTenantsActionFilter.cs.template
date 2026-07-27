@@ -1,0 +1,71 @@
+using System.Threading.Tasks;
+using Abp.Dependency;
+using Abp.Domain.Uow;
+using Abp.Runtime.Session;
+using Microsoft.AspNetCore.Mvc.Filters;
+
+namespace {{MODULE_NAMESPACE}}.Web.Host.Startup
+{
+    /// <summary>
+    /// Lets the host (super-admin) see data across ALL tenants. With multi-tenancy enabled, ABP's
+    /// <c>MayHaveTenant</c> filter restricts the host context (TenantId == null) to host-only rows,
+    /// so the super-admin would otherwise see only its own records. This disables that filter for
+    /// authenticated host requests, so the host spans all tenants plus host. The disable propagates to the
+    /// nested application-service units of work, so the dynamic CRUD/list endpoints return all tenants'
+    /// rows for the host. Tenant users (TenantId != null) and anonymous requests stay tenant-filtered.
+    /// </summary>
+    public class HostSeesAllTenantsActionFilter : IAsyncActionFilter, ITransientDependency
+    {
+        private readonly IAbpSession _abpSession;
+        private readonly IUnitOfWorkManager _unitOfWorkManager;
+
+        public HostSeesAllTenantsActionFilter(IAbpSession abpSession, IUnitOfWorkManager unitOfWorkManager)
+        {
+            _abpSession = abpSession;
+            _unitOfWorkManager = unitOfWorkManager;
+        }
+
+        public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
+        {
+            // Only an authenticated host user (no tenant) spans all tenants. A null TenantId on an
+            // anonymous request (no UserId) must stay filtered, so guard on UserId too.
+            var isAuthenticatedHost = _abpSession.UserId.HasValue && _abpSession.TenantId == null;
+            if (!isAuthenticatedHost)
+            {
+                await next();
+                return;
+            }
+
+            var current = _unitOfWorkManager.Current;
+            if (current != null)
+            {
+                // Disabling on the ambient UoW propagates to the nested app-service UoWs.
+                using (current.DisableFilter(AbpDataFilters.MayHaveTenant))
+                {
+                    await next();
+                }
+            }
+            else
+            {
+                // No ambient UoW yet: open one with the filter disabled so the app-service UoW nests
+                // into it and inherits the disabled filter. Begin() returns the complete-handle;
+                // DisableFilter lives on the active UoW (UnitOfWorkManager.Current).
+                using (var uowHandle = _unitOfWorkManager.Begin())
+                {
+                    ActionExecutedContext result;
+                    using (_unitOfWorkManager.Current.DisableFilter(AbpDataFilters.MayHaveTenant))
+                    {
+                        result = await next();
+                    }
+
+                    // Only commit when the action succeeded (or its exception was handled); otherwise
+                    // dispose without completing so the unit of work rolls back. Mirrors ABP's UoW filter.
+                    if (result.Exception == null || result.ExceptionHandled)
+                    {
+                        await uowHandle.CompleteAsync();
+                    }
+                }
+            }
+        }
+    }
+}
