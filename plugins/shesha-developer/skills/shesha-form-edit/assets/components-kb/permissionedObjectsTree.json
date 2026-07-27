@@ -113,5 +113,31 @@
   },
   "sourceFiles": [
     "permissions/permissionedObjectsTree/permissionedObjectsTree.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "0": 1
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "customVisibility": 1,
+      "defaultAccess": 1,
+      "height": 1,
+      "hidden": 1,
+      "isDynamic": 1,
+      "items": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "name": 1,
+      "objectsType": 1,
+      "onSelectAction": 1,
+      "settingsValidationErrors": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

@@ -218,5 +218,27 @@
   },
   "sourceFiles": [
     "notes/notesComponent.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 2,
+    "formsSeenIn": 1,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "4": 2
+    },
+    "propsSeen": {
+      "allowEdit": 1,
+      "componentName": 1,
+      "hidden": 1,
+      "isDynamic": 0.5,
+      "label": 1,
+      "labelAlign": 0.5,
+      "ownerId": 1,
+      "ownerType": 1,
+      "propertyName": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

@@ -339,5 +339,62 @@
   "sourceFiles": [
     "dateField/dateField.tsx",
     "dateField/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 48,
+    "formsSeenIn": 22,
+    "styleBlockRate": 0.813,
+    "versionsSeen": {
+      "5": 25,
+      "7": 23
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "customVisibility": 0.104,
+      "dateFormat": 0.896,
+      "defaultToMidnight": 0.854,
+      "defaultValue": 0.021,
+      "description": 0.104,
+      "desktop": 0.813,
+      "disabledDateMode": 0.396,
+      "disabledTimeMode": 0.021,
+      "editMode": 0.917,
+      "enableStyleOnReadonly": 0.292,
+      "hidden": 0.896,
+      "hideBorder": 0.375,
+      "hideLabel": 0.583,
+      "isDynamic": 0.521,
+      "label": 1,
+      "labelAlign": 0.521,
+      "mobile": 0.813,
+      "monthFormat": 0.083,
+      "name": 0.104,
+      "onChangeCustom": 0.021,
+      "picker": 0.896,
+      "placeholder": 0.083,
+      "propertyName": 1,
+      "quarterFormat": 0.083,
+      "readOnly": 0.042,
+      "settingsValidationErrors": 0.104,
+      "showNow": 0.896,
+      "showTime": 1,
+      "showToday": 0.083,
+      "stylingBox": 0.104,
+      "tablet": 0.813,
+      "timeFormat": 0.813,
+      "type": 1,
+      "validate": 0.875,
+      "version": 1,
+      "weekFormat": 0.083,
+      "yearFormat": 0.083
+    },
+    "stableDefaults": {
+      "dateFormat": "DD/MM/YYYY",
+      "defaultToMidnight": true,
+      "hidden": false,
+      "picker": "date",
+      "showNow": false,
+      "type": "dateField"
+    }
+  }
 }

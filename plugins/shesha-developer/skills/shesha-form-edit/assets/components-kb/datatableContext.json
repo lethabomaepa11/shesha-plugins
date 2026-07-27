@@ -220,5 +220,54 @@
   "sourceFiles": [
     "dataTable/tableContext/tableContextComponent.tsx",
     "dataTable/tableContext/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 35,
+    "formsSeenIn": 29,
+    "styleBlockRate": 0.4,
+    "versionsSeen": {
+      "0": 2,
+      "5": 3,
+      "7": 30
+    },
+    "propsSeen": {
+      "allowReordering": 0.886,
+      "componentName": 0.943,
+      "customVisibility": 0.286,
+      "dataFetchingMode": 0.943,
+      "defaultPageSize": 0.943,
+      "description": 0.286,
+      "desktop": 0.4,
+      "editMode": 0.029,
+      "endpoint": 0.343,
+      "entityType": 1,
+      "hidden": 1,
+      "items": 0.286,
+      "label": 0.486,
+      "labelAlign": 0.257,
+      "mobile": 0.4,
+      "name": 0.257,
+      "permanentFilter": 0.2,
+      "properties": 0.029,
+      "propertyName": 0.943,
+      "settingsValidationErrors": 0.286,
+      "sortMode": 0.943,
+      "sourceType": 0.943,
+      "standardSorting": 0.6,
+      "strictSortBy": 0.114,
+      "strictSortOrder": 0.543,
+      "tablet": 0.4,
+      "type": 1,
+      "uniqueStateId": 0.657,
+      "version": 1
+    },
+    "stableDefaults": {
+      "allowReordering": "no",
+      "dataFetchingMode": "paging",
+      "hidden": false,
+      "sortMode": "standard",
+      "type": "datatableContext",
+      "version": 7
+    }
+  }
 }

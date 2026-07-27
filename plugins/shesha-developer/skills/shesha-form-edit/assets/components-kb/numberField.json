@@ -222,5 +222,52 @@
   "sourceFiles": [
     "numberField/numberField.tsx",
     "numberField/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 42,
+    "formsSeenIn": 20,
+    "styleBlockRate": 0.857,
+    "versionsSeen": {
+      "3": 3,
+      "4": 26,
+      "5": 13
+    },
+    "propsSeen": {
+      "componentName": 0.952,
+      "customVisibility": 0.19,
+      "defaultValue": 0.286,
+      "description": 0.595,
+      "desktop": 0.857,
+      "editMode": 0.619,
+      "enableStyleOnReadonly": 0.262,
+      "hidden": 0.762,
+      "hideBorder": 0.143,
+      "hideLabel": 0.405,
+      "isDynamic": 0.619,
+      "label": 1,
+      "labelAlign": 0.571,
+      "max": 0.429,
+      "min": 0.452,
+      "mobile": 0.857,
+      "name": 0.31,
+      "onChangeCustom": 0.024,
+      "placeholder": 0.262,
+      "prefix": 0.19,
+      "propertyName": 1,
+      "readOnly": 0.071,
+      "settingsValidationErrors": 0.333,
+      "step": 0.024,
+      "stepNumeric": 0.262,
+      "stepString": 0.071,
+      "stylingBox": 0.286,
+      "suffix": 0.095,
+      "tablet": 0.857,
+      "type": 1,
+      "validate": 0.929,
+      "version": 1
+    },
+    "stableDefaults": {
+      "type": "numberField"
+    }
+  }
 }

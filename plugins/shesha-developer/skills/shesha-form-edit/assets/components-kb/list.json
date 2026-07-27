@@ -271,5 +271,45 @@
   "sourceFiles": [
     "_legacyComponents/listControl/index.tsx",
     "_legacyComponents/listControl/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "2": 1
+    },
+    "propsSeen": {
+      "apiSource": 1,
+      "buttons": 1,
+      "customApiUrl": 1,
+      "customVisibility": 1,
+      "dataSource": 1,
+      "deleteConfirmMessage": 1,
+      "entityType": 1,
+      "filters": 1,
+      "formId": 1,
+      "hidden": 1,
+      "hideLabel": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "labelCol": 1,
+      "name": 1,
+      "paginationDefaultPageSize": 1,
+      "properties": 1,
+      "readOnly": 1,
+      "renderStrategy": 1,
+      "selectionMode": 1,
+      "settingsValidationErrors": 1,
+      "showPagination": 1,
+      "type": 1,
+      "uniqueStateId": 1,
+      "useExpression": 1,
+      "version": 1,
+      "visibility": 1,
+      "wrapperCol": 1
+    },
+    "stableDefaults": {}
+  }
 }

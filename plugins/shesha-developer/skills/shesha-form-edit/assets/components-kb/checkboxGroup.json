@@ -153,5 +153,43 @@
   },
   "sourceFiles": [
     "checkboxGroup/checkboxGroup.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 2,
+    "formsSeenIn": 2,
+    "styleBlockRate": 0.5,
+    "versionsSeen": {
+      "5": 2
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "container": 0.5,
+      "customVisibility": 0.5,
+      "dataSourceType": 1,
+      "description": 0.5,
+      "desktop": 0.5,
+      "direction": 1,
+      "editMode": 0.5,
+      "hidden": 1,
+      "hideLabel": 0.5,
+      "isDynamic": 1,
+      "items": 0.5,
+      "label": 1,
+      "labelAlign": 0.5,
+      "mobile": 0.5,
+      "mode": 1,
+      "name": 0.5,
+      "propertyName": 1,
+      "referenceListId": 1,
+      "referenceListName": 0.5,
+      "referenceListNamespace": 0.5,
+      "settingsValidationErrors": 0.5,
+      "stylingBox": 0.5,
+      "tablet": 0.5,
+      "type": 1,
+      "validate": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

@@ -76,5 +76,23 @@
   },
   "sourceFiles": [
     "settingsEditor/themeEditor.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 0,
+    "versionsSeen": {},
+    "propsSeen": {
+      "componentName": 1,
+      "context": 1,
+      "hidden": 1,
+      "hideLabel": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "propertyName": 1,
+      "type": 1
+    },
+    "stableDefaults": {}
+  }
 }

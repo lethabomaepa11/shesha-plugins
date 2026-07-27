@@ -150,5 +150,57 @@
   "sourceFiles": [
     "tabs/index.tsx",
     "tabs/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 12,
+    "formsSeenIn": 8,
+    "styleBlockRate": 0.25,
+    "versionsSeen": {
+      "3": 9,
+      "4": 3
+    },
+    "propsSeen": {
+      "background": 0.333,
+      "backgroundColor": 0.25,
+      "border": 0.333,
+      "borderColor": 0.167,
+      "borderRadius": 0.25,
+      "borderSize": 0.167,
+      "borderType": 0.167,
+      "card": 0.333,
+      "componentName": 1,
+      "container": 0.333,
+      "defaultActiveKey": 0.5,
+      "desktop": 0.25,
+      "dimensions": 0.333,
+      "editMode": 0.167,
+      "enableStyleOnReadonly": 0.5,
+      "font": 0.333,
+      "fontSize": 0.25,
+      "fontWeight": 0.25,
+      "hidden": 1,
+      "hideBorder": 0.25,
+      "hideLabel": 0.167,
+      "isDynamic": 0.417,
+      "label": 0.5,
+      "labelAlign": 0.333,
+      "mobile": 0.25,
+      "overflow": 0.5,
+      "propertyName": 1,
+      "shadow": 0.333,
+      "size": 0.5,
+      "stylingBox": 0.417,
+      "tabPosition": 0.5,
+      "tabType": 1,
+      "tablet": 0.25,
+      "tabs": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {
+      "hidden": false,
+      "tabType": "line",
+      "type": "tabs"
+    }
+  }
 }

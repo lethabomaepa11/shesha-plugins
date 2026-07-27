@@ -250,5 +250,61 @@
   "sourceFiles": [
     "collapsiblePanel/collapsiblePanelComponent.tsx",
     "collapsiblePanel/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 28,
+    "formsSeenIn": 18,
+    "styleBlockRate": 0.679,
+    "versionsSeen": {
+      "5": 1,
+      "7": 5,
+      "8": 2,
+      "9": 19
+    },
+    "propsSeen": {
+      "accentStyle": 0.679,
+      "background": 0.036,
+      "border": 0.179,
+      "borderRadius": 0.107,
+      "className": 0.214,
+      "collapsedByDefault": 0.286,
+      "collapsible": 0.75,
+      "componentName": 0.964,
+      "container": 0.036,
+      "content": 0.964,
+      "customHeader": 0.857,
+      "customVisibility": 0.714,
+      "desktop": 0.679,
+      "dimensions": 0.036,
+      "enableStyleOnReadonly": 0.357,
+      "expandIconPosition": 0.786,
+      "font": 0.036,
+      "ghost": 0.071,
+      "hasCustomHeader": 0.179,
+      "header": 0.964,
+      "headerStyles": 0.036,
+      "hidden": 0.786,
+      "hideCollapseContent": 0.071,
+      "hideWhenEmpty": 0.179,
+      "isDynamic": 0.714,
+      "isSimpleDesign": 0.071,
+      "label": 1,
+      "labelAlign": 0.714,
+      "mobile": 0.679,
+      "name": 0.5,
+      "overflow": 0.107,
+      "propertyName": 0.964,
+      "settingsValidationErrors": 0.714,
+      "shadow": 0.036,
+      "style": 0.036,
+      "stylingBox": 0.107,
+      "tablet": 0.679,
+      "type": 1,
+      "version": 0.964,
+      "visibility": 0.036
+    },
+    "stableDefaults": {
+      "type": "collapsiblePanel"
+    }
+  }
 }

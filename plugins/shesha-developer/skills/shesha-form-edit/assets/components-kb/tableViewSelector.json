@@ -89,5 +89,35 @@
   "sourceFiles": [
     "dataTable/tableViewSelector/tableViewSelectorComponent.tsx",
     "dataTable/tableViewSelector/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 8,
+    "formsSeenIn": 8,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "2": 6
+    },
+    "propsSeen": {
+      "componentName": 0.625,
+      "customVisibility": 0.875,
+      "filters": 1,
+      "hidden": 1,
+      "items": 0.875,
+      "label": 0.875,
+      "labelAlign": 0.875,
+      "name": 0.875,
+      "propertyName": 0.625,
+      "title": 0.75,
+      "type": 1,
+      "version": 0.75
+    },
+    "stableDefaults": {
+      "customVisibility": null,
+      "hidden": false,
+      "label": "Table view selector1",
+      "labelAlign": "right",
+      "name": "tableViewSelector1",
+      "type": "tableViewSelector"
+    }
+  }
 }

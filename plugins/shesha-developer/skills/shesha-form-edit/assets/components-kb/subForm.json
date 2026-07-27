@@ -206,5 +206,52 @@
   },
   "sourceFiles": [
     "subForm/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 106,
+    "formsSeenIn": 12,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "3": 104,
+      "4": 2
+    },
+    "propsSeen": {
+      "apiMode": 1,
+      "background": 0.009,
+      "border": 0.009,
+      "componentName": 1,
+      "container": 0.009,
+      "dataSource": 1,
+      "desktop": 1,
+      "dimensions": 0.009,
+      "editMode": 0.019,
+      "formId": 1,
+      "formSelectionMode": 1,
+      "hidden": 0.009,
+      "hideLabel": 1,
+      "isDynamic": 0.991,
+      "label": 0.019,
+      "labelAlign": 0.009,
+      "labelCol": 1,
+      "mobile": 0.981,
+      "name": 0.009,
+      "propertyName": 1,
+      "stylingBox": 0.009,
+      "tablet": 0.981,
+      "type": 1,
+      "version": 1,
+      "wrapperCol": 1
+    },
+    "stableDefaults": {
+      "apiMode": "entityName",
+      "dataSource": "form",
+      "formSelectionMode": "name",
+      "hideLabel": true,
+      "isDynamic": false,
+      "labelCol": 8,
+      "type": "subForm",
+      "version": 3,
+      "wrapperCol": 16
+    }
+  }
 }

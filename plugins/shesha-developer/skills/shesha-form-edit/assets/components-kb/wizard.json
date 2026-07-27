@@ -169,5 +169,48 @@
   "sourceFiles": [
     "wizard/index.tsx",
     "wizard/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 2,
+    "formsSeenIn": 2,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "8": 1,
+      "10": 1
+    },
+    "propsSeen": {
+      "background": 0.5,
+      "border": 0.5,
+      "componentName": 1,
+      "container": 0.5,
+      "desktop": 1,
+      "dimensions": 0.5,
+      "direction": 0.5,
+      "editMode": 0.5,
+      "font": 0.5,
+      "hidden": 1,
+      "hideLabel": 0.5,
+      "isDynamic": 1,
+      "label": 0.5,
+      "labelAlign": 0.5,
+      "labelPlacement": 0.5,
+      "mobile": 1,
+      "name": 0.5,
+      "overflow": 0.5,
+      "persistStep": 0.5,
+      "primaryTextColor": 0.5,
+      "propertyName": 1,
+      "shadow": 0.5,
+      "showBackButton": 1,
+      "showDoneButton": 1,
+      "stepWidth": 0.5,
+      "steps": 1,
+      "stylingBox": 1,
+      "tablet": 1,
+      "type": 1,
+      "version": 1,
+      "wizardType": 0.5
+    },
+    "stableDefaults": {}
+  }
 }

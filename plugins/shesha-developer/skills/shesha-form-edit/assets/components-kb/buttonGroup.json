@@ -122,5 +122,54 @@
   "sourceFiles": [
     "button/buttonGroup/buttonGroupComponent.tsx",
     "button/buttonGroup/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 193,
+    "formsSeenIn": 97,
+    "styleBlockRate": 0.845,
+    "versionsSeen": {
+      "3": 2,
+      "5": 3,
+      "10": 156,
+      "15": 32
+    },
+    "propsSeen": {
+      "background": 0.073,
+      "border": 0.083,
+      "borderRadius": 0.057,
+      "className": 0.031,
+      "componentName": 0.99,
+      "container": 0.073,
+      "desktop": 0.845,
+      "dimensions": 0.073,
+      "editMode": 0.58,
+      "enableStyleOnReadonly": 0.145,
+      "font": 0.073,
+      "fontWeight": 0.057,
+      "gap": 0.161,
+      "hidden": 0.311,
+      "hideBorder": 0.057,
+      "hideLabel": 0.694,
+      "isDynamic": 0.606,
+      "isInline": 1,
+      "items": 1,
+      "label": 0.43,
+      "labelAlign": 0.197,
+      "mobile": 0.803,
+      "name": 0.104,
+      "propertyName": 0.969,
+      "shadow": 0.073,
+      "size": 0.088,
+      "spaceSize": 0.632,
+      "stylingBox": 0.073,
+      "tablet": 0.803,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {
+      "isInline": true,
+      "type": "buttonGroup",
+      "version": 10
+    }
+  }
 }

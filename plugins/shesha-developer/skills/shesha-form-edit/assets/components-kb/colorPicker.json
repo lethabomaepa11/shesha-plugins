@@ -147,5 +147,37 @@
   "sourceFiles": [
     "colorPicker/index.tsx",
     "colorPicker/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 3,
+    "formsSeenIn": 3,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "3": 3
+    },
+    "propsSeen": {
+      "allowClear": 0.667,
+      "componentName": 1,
+      "description": 0.667,
+      "desktop": 1,
+      "editMode": 0.333,
+      "hidden": 0.667,
+      "hideLabel": 0.333,
+      "isDynamic": 0.667,
+      "label": 1,
+      "labelAlign": 0.667,
+      "mobile": 0.333,
+      "propertyName": 1,
+      "showText": 0.667,
+      "tablet": 0.333,
+      "type": 1,
+      "validate": 0.333,
+      "version": 1
+    },
+    "stableDefaults": {
+      "label": "Color",
+      "type": "colorPicker",
+      "version": 3
+    }
+  }
 }

@@ -170,5 +170,63 @@
   "sourceFiles": [
     "refListStatus/index.tsx",
     "refListStatus/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 55,
+    "formsSeenIn": 24,
+    "styleBlockRate": 0.727,
+    "versionsSeen": {
+      "3": 1,
+      "4": 37,
+      "6": 17
+    },
+    "propsSeen": {
+      "background": 0.018,
+      "border": 0.018,
+      "componentName": 0.527,
+      "container": 0.018,
+      "context": 0.018,
+      "customStyle": 0.018,
+      "dataSourceType": 0.109,
+      "defaultValue": 0.055,
+      "description": 0.036,
+      "desktop": 0.727,
+      "dimensions": 0.036,
+      "editMode": 0.127,
+      "enableStyleOnReadonly": 0.309,
+      "font": 0.018,
+      "hidden": 1,
+      "hideLabel": 1,
+      "isDynamic": 0.764,
+      "label": 0.436,
+      "labelAlign": 0.345,
+      "mappings": 0.109,
+      "mobile": 0.727,
+      "mode": 0.109,
+      "module": 0.055,
+      "propertyName": 1,
+      "referenceList": 0.091,
+      "referenceListId": 1,
+      "referenceListModule": 0.091,
+      "referenceListName": 0.145,
+      "shadow": 0.018,
+      "showIcon": 0.382,
+      "showReflistName": 0.073,
+      "solidBackground": 0.109,
+      "style": 0.036,
+      "stylingBox": 0.018,
+      "tablet": 0.727,
+      "type": 1,
+      "useRawValues": 0.109,
+      "validate": 0.145,
+      "valueFormat": 0.109,
+      "valueSource": 0.109,
+      "version": 1
+    },
+    "stableDefaults": {
+      "hidden": false,
+      "hideLabel": true,
+      "type": "refListStatus"
+    }
+  }
 }

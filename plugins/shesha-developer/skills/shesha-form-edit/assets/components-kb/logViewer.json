@@ -98,5 +98,17 @@
   "sourceFiles": [
     "logViewer/logViewer.tsx",
     "logViewer/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 0,
+    "versionsSeen": {},
+    "propsSeen": {
+      "componentName": 1,
+      "settingsValidationErrors": 1,
+      "type": 1
+    },
+    "stableDefaults": {}
+  }
 }

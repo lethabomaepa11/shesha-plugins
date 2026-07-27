@@ -90,5 +90,45 @@
   },
   "sourceFiles": [
     "dataTable/quickSearch/quickSearchComponent.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 46,
+    "formsSeenIn": 32,
+    "styleBlockRate": 0.609,
+    "versionsSeen": {
+      "0": 3,
+      "2": 23,
+      "3": 18
+    },
+    "propsSeen": {
+      "background": 0.043,
+      "block": 0.022,
+      "border": 0.043,
+      "componentName": 0.957,
+      "container": 0.043,
+      "customVisibility": 0.261,
+      "desktop": 0.609,
+      "dimensions": 0.043,
+      "enableStyleOnReadonly": 0.304,
+      "font": 0.043,
+      "hidden": 0.761,
+      "isDynamic": 0.413,
+      "items": 0.326,
+      "label": 0.587,
+      "labelAlign": 0.413,
+      "mobile": 0.609,
+      "name": 0.239,
+      "placeholder": 0.239,
+      "propertyName": 0.87,
+      "shadow": 0.043,
+      "size": 0.043,
+      "stylingBox": 0.043,
+      "tablet": 0.609,
+      "type": 1,
+      "version": 0.957
+    },
+    "stableDefaults": {
+      "type": "datatable.quickSearch"
+    }
+  }
 }

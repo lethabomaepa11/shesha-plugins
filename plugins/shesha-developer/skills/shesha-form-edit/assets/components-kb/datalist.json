@@ -317,5 +317,62 @@
   "sourceFiles": [
     "dataList/dataListComponent.tsx",
     "dataList/model.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 8,
+    "formsSeenIn": 6,
+    "styleBlockRate": 0.5,
+    "versionsSeen": {
+      "8": 5,
+      "11": 2
+    },
+    "propsSeen": {
+      "background": 0.125,
+      "border": 0.125,
+      "canAddInline": 0.125,
+      "canDeleteInline": 0.125,
+      "canEditInline": 0.125,
+      "cardHeight": 0.125,
+      "cardMaxWidth": 0.125,
+      "cardMinWidth": 0.125,
+      "cardSpacing": 0.5,
+      "collapsible": 0.125,
+      "componentName": 1,
+      "container": 0.125,
+      "desktop": 0.5,
+      "dimensions": 0.125,
+      "enableStyleOnReadonly": 0.125,
+      "font": 0.125,
+      "formId": 1,
+      "formSelectionMode": 1,
+      "formType": 0.875,
+      "gap": 0.625,
+      "hidden": 0.875,
+      "inlineEditMode": 0.125,
+      "inlineSaveMode": 0.125,
+      "isDynamic": 0.125,
+      "items": 0.125,
+      "label": 0.125,
+      "labelAlign": 0.125,
+      "listItemWidth": 0.625,
+      "menuItemShadow": 0.125,
+      "mobile": 0.5,
+      "orientation": 1,
+      "propertyName": 1,
+      "selectionMode": 0.875,
+      "shadow": 0.125,
+      "showBorder": 1,
+      "showEditIcons": 0.125,
+      "stylingBox": 0.125,
+      "tablet": 0.5,
+      "type": 1,
+      "version": 0.875
+    },
+    "stableDefaults": {
+      "formSelectionMode": "name",
+      "hidden": false,
+      "selectionMode": "none",
+      "type": "datalist"
+    }
+  }
 }

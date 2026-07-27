@@ -127,5 +127,55 @@
   "sourceFiles": [
     "columns/columns.tsx",
     "columns/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 39,
+    "formsSeenIn": 17,
+    "styleBlockRate": 0.487,
+    "versionsSeen": {
+      "2": 12,
+      "5": 25
+    },
+    "propsSeen": {
+      "background": 0.026,
+      "border": 0.051,
+      "borderColor": 0.231,
+      "borderRadius": 0.231,
+      "borderSize": 0.231,
+      "borderType": 0.231,
+      "columns": 1,
+      "componentName": 1,
+      "container": 0.026,
+      "customVisibility": 0.077,
+      "desktop": 0.487,
+      "dimensions": 0.026,
+      "editMode": 0.205,
+      "enableStyleOnReadonly": 0.59,
+      "font": 0.026,
+      "fontWeight": 0.231,
+      "gutterX": 1,
+      "gutterY": 1,
+      "hidden": 0.923,
+      "hideBorder": 0.231,
+      "hideLabel": 0.205,
+      "isDynamic": 0.564,
+      "label": 0.769,
+      "labelAlign": 0.564,
+      "menuItemShadow": 0.026,
+      "mobile": 0.487,
+      "name": 0.077,
+      "propertyName": 1,
+      "shadow": 0.026,
+      "style": 0.026,
+      "stylingBox": 0.436,
+      "tablet": 0.487,
+      "type": 1,
+      "version": 0.949,
+      "width": 0.231
+    },
+    "stableDefaults": {
+      "hidden": false,
+      "type": "columns"
+    }
+  }
 }

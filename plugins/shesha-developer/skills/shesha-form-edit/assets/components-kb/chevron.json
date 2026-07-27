@@ -178,5 +178,31 @@
   "sourceFiles": [
     "chevron/chevron.tsx",
     "../components/chevron/models.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "1": 1
+    },
+    "propsSeen": {
+      "colorSource": 1,
+      "componentName": 1,
+      "desktop": 1,
+      "hidden": 1,
+      "hideLabel": 1,
+      "isDynamic": 1,
+      "items": 1,
+      "label": 1,
+      "mobile": 1,
+      "propertyName": 1,
+      "referenceList": 1,
+      "showIcons": 1,
+      "tablet": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

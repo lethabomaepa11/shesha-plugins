@@ -199,5 +199,45 @@
   },
   "sourceFiles": [
     "fileUpload/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 5,
+    "formsSeenIn": 3,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "5": 5
+    },
+    "propsSeen": {
+      "allowDelete": 1,
+      "allowReplace": 1,
+      "allowUpload": 1,
+      "componentName": 1,
+      "desktop": 1,
+      "editMode": 1,
+      "hidden": 0.2,
+      "hideLabel": 0.6,
+      "isDragger": 1,
+      "isDynamic": 0.2,
+      "label": 1,
+      "mobile": 1,
+      "ownerId": 1,
+      "ownerType": 1,
+      "propertyName": 1,
+      "stylingBox": 0.2,
+      "tablet": 1,
+      "type": 1,
+      "validate": 0.2,
+      "version": 1
+    },
+    "stableDefaults": {
+      "allowDelete": true,
+      "allowReplace": true,
+      "allowUpload": true,
+      "editMode": "editable",
+      "ownerId": "e056361f-4175-472c-80a8-e0eab92c5b3f",
+      "ownerType": "Shesha.Domain.Person",
+      "type": "fileUpload",
+      "version": 5
+    }
+  }
 }

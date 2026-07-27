@@ -269,5 +269,37 @@
   },
   "sourceFiles": [
     "entityReference/entityReference.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "6": 1
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "desktop": 1,
+      "displayProperty": 1,
+      "displayType": 1,
+      "editMode": 1,
+      "entityReferenceType": 1,
+      "entityType": 1,
+      "formSelectionMode": 1,
+      "handleFail": 1,
+      "handleSuccess": 1,
+      "hidden": 1,
+      "hideLabel": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "mobile": 1,
+      "placeholder": 1,
+      "propertyName": 1,
+      "quickviewWidth": 1,
+      "tablet": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

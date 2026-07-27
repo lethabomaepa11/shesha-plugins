@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-07-26T18:23:30.724Z",
+  "corpusName": "localdev+bundled",
+  "sources": [
+    {
+      "label": "localhost:21021",
+      "forms": 248
+    },
+    {
+      "label": "golden",
+      "forms": 7
+    },
+    {
+      "label": "examples",
+      "forms": 26
+    },
+    {
+      "label": "patterns",
+      "forms": 2
+    }
+  ],
+  "totalForms": 283,
+  "totalInstances": 4502,
+  "typesObserved": 71,
+  "typesEnriched": 66,
+  "typesWithNoData": 42,
+  "observedButNotInKb": [
+    "action",
+    "entityTypeAutocomplete",
+    "group",
+    "item",
+    "menuList"
+  ],
+  "thresholds": {
+    "PRESENCE_MIN": 0.8,
+    "MODAL_MIN": 0.8,
+    "MIN_INSTANCES": 3
+  }
+}

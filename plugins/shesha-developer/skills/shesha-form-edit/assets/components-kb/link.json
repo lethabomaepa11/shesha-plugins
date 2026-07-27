@@ -193,5 +193,56 @@
   },
   "sourceFiles": [
     "link/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 9,
+    "formsSeenIn": 6,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "4": 4,
+      "5": 5
+    },
+    "propsSeen": {
+      "background": 0.222,
+      "border": 0.222,
+      "className": 0.222,
+      "componentName": 1,
+      "container": 0.222,
+      "content": 1,
+      "customVisibility": 0.111,
+      "desktop": 1,
+      "dimensions": 0.222,
+      "direction": 1,
+      "editMode": 0.222,
+      "enableStyleOnReadonly": 0.444,
+      "font": 0.222,
+      "hasChildren": 0.222,
+      "hidden": 0.889,
+      "hideLabel": 0.667,
+      "href": 0.889,
+      "isDynamic": 1,
+      "justifyContent": 1,
+      "label": 1,
+      "labelAlign": 0.667,
+      "mobile": 1,
+      "name": 0.111,
+      "propertyName": 1,
+      "settingsValidationErrors": 0.222,
+      "shadow": 0.222,
+      "style": 0.111,
+      "stylingBox": 0.222,
+      "tablet": 1,
+      "target": 1,
+      "type": 1,
+      "version": 1,
+      "visibility": 0.111
+    },
+    "stableDefaults": {
+      "hidden": false,
+      "isDynamic": false,
+      "justifyContent": "left",
+      "target": "_self",
+      "type": "link"
+    }
+  }
 }

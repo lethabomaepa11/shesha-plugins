@@ -187,5 +187,35 @@
   "sourceFiles": [
     "configurableItemAutocomplete/index.tsx",
     "configurableItemAutocomplete/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 4,
+    "formsSeenIn": 2,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "0": 4
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "description": 1,
+      "entityType": 1,
+      "hidden": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "mode": 1,
+      "propertyName": 1,
+      "type": 1,
+      "validate": 1,
+      "version": 1
+    },
+    "stableDefaults": {
+      "hidden": false,
+      "isDynamic": false,
+      "labelAlign": "right",
+      "mode": "multiple",
+      "type": "configurableItemAutocomplete",
+      "version": 0
+    }
+  }
 }

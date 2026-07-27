@@ -140,5 +140,27 @@
   "sourceFiles": [
     "slider/index.tsx",
     "slider/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "1": 1
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "desktop": 1,
+      "editMode": 1,
+      "hideLabel": 1,
+      "label": 1,
+      "mobile": 1,
+      "propertyName": 1,
+      "tablet": 1,
+      "type": 1,
+      "validate": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

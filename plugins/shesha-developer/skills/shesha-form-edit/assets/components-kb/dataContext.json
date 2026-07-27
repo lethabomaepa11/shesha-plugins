@@ -113,5 +113,57 @@
   },
   "sourceFiles": [
     "dataContextComponent/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 23,
+    "formsSeenIn": 19,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "2": 1,
+      "8": 21
+    },
+    "propsSeen": {
+      "allowReordering": 0.87,
+      "componentName": 1,
+      "container": 0.391,
+      "customVisibility": 0.348,
+      "dataFetchingMode": 0.957,
+      "dataSourceEntity": 0.043,
+      "dataSourceType": 0.043,
+      "defaultPageSize": 0.957,
+      "description": 0.348,
+      "editMode": 0.043,
+      "endpoint": 0.522,
+      "entityType": 0.913,
+      "hidden": 0.957,
+      "hideLabel": 0.043,
+      "initialDataCode": 0.043,
+      "isDynamic": 0.652,
+      "items": 0.391,
+      "label": 0.826,
+      "labelAlign": 0.826,
+      "name": 0.348,
+      "onChangeAction": 0.043,
+      "permanentFilter": 0.348,
+      "propertyName": 1,
+      "settingsValidationErrors": 0.391,
+      "sortMode": 0.913,
+      "sourceType": 0.957,
+      "standardSorting": 0.217,
+      "strictSortBy": 0.13,
+      "strictSortOrder": 0.826,
+      "type": 1,
+      "uniqueStateId": 0.435,
+      "version": 0.957
+    },
+    "stableDefaults": {
+      "dataFetchingMode": "paging",
+      "defaultPageSize": 10,
+      "hidden": false,
+      "labelAlign": "right",
+      "sortMode": "standard",
+      "type": "dataContext",
+      "version": 8
+    }
+  }
 }

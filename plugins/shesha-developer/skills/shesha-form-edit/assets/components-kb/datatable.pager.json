@@ -112,5 +112,46 @@
   },
   "sourceFiles": [
     "dataTable/pager/pagerComponent.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 52,
+    "formsSeenIn": 36,
+    "styleBlockRate": 0.462,
+    "versionsSeen": {
+      "1": 3,
+      "3": 25,
+      "4": 22
+    },
+    "propsSeen": {
+      "background": 0.058,
+      "border": 0.058,
+      "componentName": 0.962,
+      "container": 0.058,
+      "customVisibility": 0.231,
+      "desktop": 0.462,
+      "dimensions": 0.058,
+      "enableStyleOnReadonly": 0.308,
+      "font": 0.058,
+      "hidden": 0.769,
+      "isDynamic": 0.404,
+      "items": 0.327,
+      "label": 0.596,
+      "labelAlign": 0.404,
+      "menuItemShadow": 0.019,
+      "mobile": 0.462,
+      "name": 0.212,
+      "propertyName": 0.846,
+      "settingsValidationErrors": 0.019,
+      "shadow": 0.058,
+      "showSizeChanger": 0.327,
+      "showTotalItems": 0.385,
+      "stylingBox": 0.058,
+      "tablet": 0.462,
+      "type": 1,
+      "version": 0.962
+    },
+    "stableDefaults": {
+      "type": "datatable.pager"
+    }
+  }
 }

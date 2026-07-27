@@ -82,5 +82,24 @@
   "sourceFiles": [
     "_legacyComponents/toolbar/toolbarComponent.tsx",
     "_legacyComponents/toolbar/migrations/migrate-to-buttonGroup.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 2,
+    "formsSeenIn": 2,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "2": 2
+    },
+    "propsSeen": {
+      "customVisibility": 1,
+      "hidden": 1,
+      "items": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "name": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

@@ -304,5 +304,48 @@
   },
   "sourceFiles": [
     "entityPicker/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 3,
+    "formsSeenIn": 3,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "9": 2,
+      "12": 1
+    },
+    "propsSeen": {
+      "allowNewRecord": 0.667,
+      "border": 0.333,
+      "componentName": 0.667,
+      "description": 0.333,
+      "desktop": 1,
+      "displayEntityKey": 1,
+      "editMode": 1,
+      "entityType": 1,
+      "footerButtons": 0.333,
+      "hidden": 0.333,
+      "hideLabel": 0.667,
+      "isDynamic": 1,
+      "items": 1,
+      "label": 1,
+      "labelAlign": 0.333,
+      "mobile": 1,
+      "modalTitle": 0.667,
+      "mode": 1,
+      "propertyName": 1,
+      "settingsValidationErrors": 0.333,
+      "stylingBox": 0.667,
+      "tablet": 1,
+      "type": 1,
+      "useRawValues": 0.333,
+      "validate": 1,
+      "valueFormat": 1,
+      "version": 1
+    },
+    "stableDefaults": {
+      "isDynamic": false,
+      "mode": "single",
+      "type": "entityPicker"
+    }
+  }
 }

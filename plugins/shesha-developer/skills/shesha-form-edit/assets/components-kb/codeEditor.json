@@ -204,5 +204,34 @@
   "sourceFiles": [
     "codeEditor/index.tsx",
     "codeEditor/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "3": 1
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "customVisibility": 1,
+      "description": 1,
+      "hidden": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "language": 1,
+      "maxLength": 1,
+      "mode": 1,
+      "name": 1,
+      "placeholder": 1,
+      "propertyName": 1,
+      "settingsValidationErrors": 1,
+      "textType": 1,
+      "type": 1,
+      "validate": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

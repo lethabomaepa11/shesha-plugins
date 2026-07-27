@@ -135,5 +135,34 @@
   },
   "sourceFiles": [
     "space/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 1,
+    "formsSeenIn": 1,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "1": 1
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "customVisibility": 1,
+      "direction": 1,
+      "hidden": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "marginLeft": 1,
+      "marginRight": 1,
+      "name": 1,
+      "propertyName": 1,
+      "settingsValidationErrors": 1,
+      "size": 1,
+      "sizeNumber": 1,
+      "type": 1,
+      "version": 1,
+      "visibility": 1,
+      "wrap": 1
+    },
+    "stableDefaults": {}
+  }
 }

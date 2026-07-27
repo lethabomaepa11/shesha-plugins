@@ -110,5 +110,39 @@
   },
   "sourceFiles": [
     "validationErrors/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 84,
+    "formsSeenIn": 77,
+    "styleBlockRate": 0.238,
+    "versionsSeen": {
+      "0": 53,
+      "1": 6
+    },
+    "propsSeen": {
+      "border": 0.048,
+      "className": 0.012,
+      "componentName": 0.881,
+      "customVisibility": 0.119,
+      "desktop": 0.238,
+      "enableStyleOnReadonly": 0.143,
+      "hidden": 0.583,
+      "isDynamic": 0.429,
+      "label": 0.512,
+      "labelAlign": 0.417,
+      "mobile": 0.238,
+      "name": 0.119,
+      "propertyName": 0.881,
+      "settingsValidationErrors": 0.024,
+      "style": 0.012,
+      "stylingBox": 0.012,
+      "tablet": 0.238,
+      "type": 1,
+      "version": 0.964,
+      "visibility": 0.131
+    },
+    "stableDefaults": {
+      "type": "validationErrors"
+    }
+  }
 }

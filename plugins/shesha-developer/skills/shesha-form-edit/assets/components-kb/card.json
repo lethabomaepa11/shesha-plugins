@@ -155,5 +155,45 @@
   "sourceFiles": [
     "card/index.tsx",
     "card/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 153,
+    "formsSeenIn": 39,
+    "styleBlockRate": 0.987,
+    "versionsSeen": {
+      "2": 146,
+      "3": 7
+    },
+    "propsSeen": {
+      "background": 0.007,
+      "border": 0.007,
+      "componentName": 1,
+      "container": 0.007,
+      "content": 1,
+      "desktop": 0.987,
+      "dimensions": 0.007,
+      "enableStyleOnReadonly": 0.013,
+      "font": 0.007,
+      "header": 1,
+      "hidden": 0.784,
+      "hideHeading": 1,
+      "hideLabel": 0.314,
+      "hideWhenEmpty": 0.366,
+      "isDynamic": 0.503,
+      "label": 1,
+      "labelAlign": 0.471,
+      "mobile": 0.725,
+      "propertyName": 1,
+      "shadow": 0.007,
+      "style": 0.163,
+      "stylingBox": 0.281,
+      "tablet": 0.725,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {
+      "type": "card",
+      "version": 2
+    }
+  }
 }

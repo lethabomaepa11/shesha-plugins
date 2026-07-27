@@ -142,5 +142,54 @@
   "sourceFiles": [
     "checkbox/checkbox.tsx",
     "checkbox/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 43,
+    "formsSeenIn": 24,
+    "styleBlockRate": 0.698,
+    "versionsSeen": {
+      "3": 5,
+      "4": 18,
+      "5": 20
+    },
+    "propsSeen": {
+      "background": 0.093,
+      "border": 0.209,
+      "box": 0.023,
+      "componentName": 0.907,
+      "container": 0.093,
+      "customVisibility": 0.116,
+      "defaultValue": 0.163,
+      "description": 0.372,
+      "desktop": 0.698,
+      "dimensions": 0.093,
+      "editMode": 0.395,
+      "enableStyleOnReadonly": 0.395,
+      "font": 0.093,
+      "hidden": 0.977,
+      "hideLabel": 0.14,
+      "isDynamic": 0.837,
+      "label": 0.907,
+      "labelAlign": 0.837,
+      "menuItemShadow": 0.07,
+      "mobile": 0.674,
+      "name": 0.14,
+      "onChangeCustom": 0.023,
+      "onFocusCustom": 0.023,
+      "propertyName": 1,
+      "settingsValidationErrors": 0.209,
+      "shadow": 0.093,
+      "style": 0.047,
+      "stylingBox": 0.163,
+      "tablet": 0.674,
+      "type": 1,
+      "validate": 0.651,
+      "version": 1
+    },
+    "stableDefaults": {
+      "hidden": false,
+      "isDynamic": false,
+      "type": "checkbox"
+    }
+  }
 }

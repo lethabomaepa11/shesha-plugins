@@ -125,5 +125,34 @@
   },
   "sourceFiles": [
     "profileDropdown/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 2,
+    "formsSeenIn": 2,
+    "styleBlockRate": 0.5,
+    "versionsSeen": {
+      "2": 2
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "desktop": 0.5,
+      "hidden": 1,
+      "isDynamic": 1,
+      "items": 0.5,
+      "label": 1,
+      "labelAlign": 1,
+      "popOverTitle": 0.5,
+      "propertyName": 1,
+      "showUserInfo": 0.5,
+      "subText": 0.5,
+      "subTextColor": 1,
+      "subTextFontFamily": 1,
+      "subTextFontSize": 1,
+      "subTextFontWeight": 1,
+      "subTextTextAlign": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {}
+  }
 }

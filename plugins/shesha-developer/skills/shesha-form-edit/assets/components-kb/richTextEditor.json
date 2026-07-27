@@ -418,5 +418,60 @@
   "sourceFiles": [
     "richTextEditor/index.tsx",
     "richTextEditor/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 2,
+    "formsSeenIn": 2,
+    "styleBlockRate": 1,
+    "versionsSeen": {
+      "6": 2
+    },
+    "propsSeen": {
+      "allowResizeY": 0.5,
+      "askBeforePasteFromWord": 1,
+      "askBeforePasteHTML": 1,
+      "autoHeight": 1,
+      "autoWidth": 1,
+      "componentName": 1,
+      "customVisibility": 0.5,
+      "defaultMode": 1,
+      "description": 1,
+      "desktop": 1,
+      "disablePlugins": 1,
+      "disabled": 0.5,
+      "editMode": 1,
+      "enableStyleOnReadonly": 1,
+      "height": 1,
+      "hidden": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "maxHeight": 0.5,
+      "maxWidth": 0.5,
+      "minHeight": 1,
+      "minWidth": 1,
+      "mobile": 1,
+      "name": 0.5,
+      "placeholder": 1,
+      "preset": 0.5,
+      "propertyName": 1,
+      "readOnly": 0.5,
+      "settingsValidationErrors": 1,
+      "showCharsCounter": 1,
+      "showWordsCounter": 1,
+      "showXPathInStatusbar": 1,
+      "spellcheck": 0.5,
+      "tablet": 1,
+      "textIcons": 0.5,
+      "theme": 0.5,
+      "toolbar": 1,
+      "toolbarStickyOffset": 0.5,
+      "type": 1,
+      "useSearch": 1,
+      "version": 1,
+      "visibility": 1,
+      "width": 0.5
+    },
+    "stableDefaults": {}
+  }
 }

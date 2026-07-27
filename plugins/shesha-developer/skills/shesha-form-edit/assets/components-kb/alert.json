@@ -155,5 +155,44 @@
   "sourceFiles": [
     "alert/index.tsx",
     "alert/interfaces.ts"
-  ]
+  ],
+  "observed": {
+    "instances": 24,
+    "formsSeenIn": 21,
+    "styleBlockRate": 0.25,
+    "versionsSeen": {
+      "2": 24
+    },
+    "propsSeen": {
+      "alertType": 1,
+      "closable": 0.292,
+      "componentName": 1,
+      "customVisibility": 0.25,
+      "description": 0.792,
+      "desktop": 0.25,
+      "editMode": 0.208,
+      "hidden": 0.75,
+      "hideLabel": 0.208,
+      "icon": 0.042,
+      "isDynamic": 0.75,
+      "label": 0.75,
+      "labelAlign": 0.75,
+      "mobile": 0.25,
+      "name": 0.458,
+      "propertyName": 1,
+      "settingsValidationErrors": 0.542,
+      "showIcon": 0.833,
+      "style": 0.125,
+      "stylingBox": 0.25,
+      "tablet": 0.25,
+      "text": 1,
+      "type": 1,
+      "version": 1
+    },
+    "stableDefaults": {
+      "showIcon": true,
+      "type": "alert",
+      "version": 2
+    }
+  }
 }

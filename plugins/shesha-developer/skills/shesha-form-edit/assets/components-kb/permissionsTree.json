@@ -133,5 +133,32 @@
   },
   "sourceFiles": [
     "permissions/permissionsTree/permissionsTree.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 2,
+    "formsSeenIn": 2,
+    "styleBlockRate": 0,
+    "versionsSeen": {
+      "2": 2
+    },
+    "propsSeen": {
+      "componentName": 1,
+      "customVisibility": 1,
+      "height": 1,
+      "hidden": 1,
+      "hideLabel": 1,
+      "isDynamic": 1,
+      "label": 1,
+      "labelAlign": 1,
+      "mode": 1,
+      "name": 1,
+      "onSelectAction": 0.5,
+      "propertyName": 1,
+      "settingsValidationErrors": 1,
+      "type": 1,
+      "version": 1,
+      "visibility": 1
+    },
+    "stableDefaults": {}
+  }
 }

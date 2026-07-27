@@ -259,5 +259,64 @@
   },
   "sourceFiles": [
     "image/index.tsx"
-  ]
+  ],
+  "observed": {
+    "instances": 20,
+    "formsSeenIn": 19,
+    "styleBlockRate": 0.95,
+    "versionsSeen": {
+      "5": 3,
+      "6": 11,
+      "7": 5
+    },
+    "propsSeen": {
+      "allowPreview": 0.05,
+      "alt": 0.05,
+      "background": 0.15,
+      "base64": 0.2,
+      "border": 0.25,
+      "componentName": 0.95,
+      "container": 0.25,
+      "customVisibility": 0.45,
+      "dataSource": 0.95,
+      "description": 0.6,
+      "desktop": 0.95,
+      "dimensions": 0.25,
+      "editMode": 0.1,
+      "enableStyleOnReadonly": 0.3,
+      "font": 0.15,
+      "height": 0.9,
+      "hidden": 0.9,
+      "hideLabel": 0.8,
+      "isDynamic": 0.9,
+      "label": 1,
+      "labelAlign": 0.85,
+      "menuItemShadow": 0.1,
+      "mobile": 0.85,
+      "name": 0.5,
+      "objectFit": 0.2,
+      "objectPosition": 0.2,
+      "propertyName": 0.95,
+      "settingsValidationErrors": 0.6,
+      "shadow": 0.2,
+      "storedFileId": 0.8,
+      "style": 0.1,
+      "stylingBox": 0.3,
+      "tablet": 0.85,
+      "type": 1,
+      "url": 0.95,
+      "validate": 0.95,
+      "version": 0.95,
+      "visibility": 0.05,
+      "width": 0.9
+    },
+    "stableDefaults": {
+      "dataSource": "url",
+      "hidden": false,
+      "hideLabel": true,
+      "isDynamic": false,
+      "labelAlign": "right",
+      "type": "image"
+    }
+  }
 }
