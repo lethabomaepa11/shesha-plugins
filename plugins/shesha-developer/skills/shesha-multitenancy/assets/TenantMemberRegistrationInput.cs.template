@@ -1,0 +1,20 @@
+using Shesha.Persons;
+using Shesha.UserManagements;
+
+namespace {{MODULE_NAMESPACE}}.Application.Services.Accounts
+{
+    /// <summary>
+    /// Registration payload for a tenant member: the standard Shesha account fields
+    /// (inherited from <see cref="CreatePersonAccountDto"/>) plus the brand/tenancy name
+    /// that decides which tenant the new User + Person are created in.
+    /// </summary>
+    public class TenantMemberRegistrationInput : CreatePersonAccountDto
+    {
+        /// <summary>
+        /// Tenancy name of the program the member is registering into (matches the adminportal
+        /// brand key). The server binds the tenant from this — independent of
+        /// any ambient token or Abp.TenantId header.
+        /// </summary>
+        public string TenancyName { get; set; }
+    }
+}

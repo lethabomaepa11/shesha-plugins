@@ -1,0 +1,44 @@
+namespace {{MODULE_NAMESPACE}}.Application.Services.Accounts
+{
+    /// <summary>
+    /// Input for <see cref="AccountAppService.IsTenantAvailableAsync"/> — the tenancy name to resolve
+    /// (matches the adminportal brand key).
+    /// </summary>
+    public class IsTenantAvailableInput
+    {
+        public string TenancyName { get; set; }
+    }
+
+    /// <summary>
+    /// Availability of a tenant. Mirrors ABP's standard TenantAvailabilityState so the response
+    /// is drop-in compatible with the conventional Account/IsTenantAvailable contract.
+    /// </summary>
+    public enum TenantAvailabilityState
+    {
+        Available = 1,
+        InActive = 2,
+        NotFound = 3
+    }
+
+    /// <summary>
+    /// Result of resolving a tenancy name: its availability state and (when available) its tenant id.
+    /// </summary>
+    public class IsTenantAvailableOutput
+    {
+        public IsTenantAvailableOutput()
+        {
+        }
+
+        public IsTenantAvailableOutput(TenantAvailabilityState state, int? tenantId = null)
+        {
+            State = state;
+            TenantId = tenantId;
+        }
+
+        public TenantAvailabilityState State { get; set; }
+
+        public int? TenantId { get; set; }
+
+        public string ServerRootAddress { get; set; }
+    }
+}

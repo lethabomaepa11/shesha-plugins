@@ -1,0 +1,270 @@
+using System;
+using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
+using System.Security.Claims;
+using System.Threading.Tasks;
+using Abp.Authorization;
+using Abp.Domain.Repositories;
+using Abp.Runtime.Security;
+using Abp.UI;
+using Microsoft.AspNetCore.Mvc;
+using Shesha;
+using Shesha.Authentication.JwtBearer;
+using Shesha.Authorization;
+using Shesha.Authorization.Roles;
+using Shesha.Authorization.Users;
+using Shesha.Domain;
+using Shesha.Models.TokenAuth;
+using Shesha.MultiTenancy;
+using Shesha.UserManagements;
+
+namespace {{MODULE_NAMESPACE}}.Application.Services.Accounts
+{
+    /// <summary>
+    /// Minimal anonymous account/tenant helper. This Shesha build does not expose ABP's framework
+    /// AccountAppService, so the standard <c>/api/services/app/Account/IsTenantAvailable</c> route
+    /// is recreated here. The adminportal brand plugin calls it (anonymously, before login) to
+    /// resolve a brand key to its tenant id, then attaches the <c>Abp.TenantId</c> header
+    /// to every request. The class is named <c>AccountAppService</c> so the dynamic API route is
+    /// exactly <c>/api/services/app/Account/IsTenantAvailable</c>.
+    /// </summary>
+    public class AccountAppService : SheshaAppServiceBase
+    {
+        private readonly IRepository<Tenant, int> _tenantRepository;
+        private readonly UserManagementAppService _userManagement;
+        private readonly LogInManager _logInManager;
+        private readonly ShaLoginResultTypeHelper _loginResultTypeHelper;
+        private readonly TokenAuthConfiguration _tokenAuthConfiguration;
+        private readonly IRepository<Person, Guid> _personRepository;
+
+        public AccountAppService(
+            IRepository<Tenant, int> tenantRepository,
+            UserManagementAppService userManagement,
+            LogInManager logInManager,
+            ShaLoginResultTypeHelper loginResultTypeHelper,
+            TokenAuthConfiguration tokenAuthConfiguration,
+            IRepository<Person, Guid> personRepository)
+        {
+            _tenantRepository = tenantRepository;
+            _userManagement = userManagement;
+            _logInManager = logInManager;
+            _loginResultTypeHelper = loginResultTypeHelper;
+            _tokenAuthConfiguration = tokenAuthConfiguration;
+            _personRepository = personRepository;
+        }
+
+        /// <summary>
+        /// Resolves a tenancy name to its tenant id and availability state. Anonymous — it is called
+        /// before authentication so the client can establish the tenant context. Runs in host
+        /// context (the AbpTenant registry is not tenant-scoped), so it is safe to query here.
+        /// </summary>
+        [HttpPost]
+        [AbpAllowAnonymous]
+        public async Task<IsTenantAvailableOutput> IsTenantAvailableAsync(IsTenantAvailableInput input)
+        {
+            if (input == null || string.IsNullOrWhiteSpace(input.TenancyName))
+                return new IsTenantAvailableOutput(TenantAvailabilityState.NotFound);
+
+            var tenancyName = input.TenancyName.Trim();
+
+            var tenant = await _tenantRepository.FirstOrDefaultAsync(t => t.TenancyName == tenancyName);
+
+            if (tenant == null)
+                return new IsTenantAvailableOutput(TenantAvailabilityState.NotFound);
+
+            if (!tenant.IsActive)
+                return new IsTenantAvailableOutput(TenantAvailabilityState.InActive);
+
+            return new IsTenantAvailableOutput(TenantAvailabilityState.Available, tenant.Id);
+        }
+
+        /// <summary>
+        /// Anonymous tenant-member registration. Resolves the brand/tenancy name to its tenant and
+        /// creates the User + Person inside that tenant's context (<c>CurrentUnitOfWork.SetTenantId</c>),
+        /// so both are stamped with the correct TenantId regardless of any ambient bearer token or
+        /// Abp.TenantId header (an authenticated request would otherwise resolve to the token's tenant
+        /// and ignore the header). Reuses the framework <c>UserManagementAppService.CreateAsync</c> so
+        /// all password/validation/registration logic stays unchanged.
+        /// </summary>
+        [HttpPost]
+        [AbpAllowAnonymous]
+        public async Task RegisterAsync(TenantMemberRegistrationInput input)
+        {
+            if (input == null || string.IsNullOrWhiteSpace(input.TenancyName))
+                throw new UserFriendlyException("Tenancy name is required.");
+
+            var tenancyName = input.TenancyName.Trim();
+            var tenant = await _tenantRepository.FirstOrDefaultAsync(t => t.TenancyName == tenancyName);
+            if (tenant == null || !tenant.IsActive)
+                throw new UserFriendlyException($"Tenant '{tenancyName}' is not available.");
+
+            // Force the tenant on BOTH the ambient session (AbpSession.Use is AsyncLocal, so it
+            // propagates into the nested units of work that entity-history auditing opens — otherwise
+            // their MustHaveTenant binding calls GetTenantId() and throws in host context) AND the
+            // current UoW filter. So UserManager (User) and the pre-insert listener (Person) both
+            // stamp the tenant, immune to the ambient token / header.
+            using (AbpSession.Use(tenant.Id, AbpSession.UserId))
+            using (CurrentUnitOfWork.SetTenantId(tenant.Id))
+            {
+                await _userManagement.CreateAsync(input);
+            }
+        }
+
+        /// <summary>
+        /// Anonymous tenant-aware login. Resolves the brand/tenancy name to its tenant <b>server-side</b>
+        /// and authenticates the user within that tenant's context, then issues the JWT exactly as the
+        /// framework <c>TokenAuthController.Authenticate</c> does. Because the tenant is bound from the
+        /// request body (and via <see cref="LogInManager"/>'s explicit <c>tenancyName</c> overload), this
+        /// is immune to any stale bearer token the client attaches — which would otherwise make ABP
+        /// resolve the tenant from the token claim and ignore the Abp.TenantId header, the exact bug that
+        /// broke member login under multi-tenancy. Null/empty TenancyName logs in against the host.
+        /// </summary>
+        [HttpPost]
+        [AbpAllowAnonymous]
+        public async Task<AuthenticateResultModel> AuthenticateAsync(TenantLoginInput input)
+        {
+            if (input == null || string.IsNullOrWhiteSpace(input.UserNameOrEmailAddress))
+                throw new UserFriendlyException("User name is required.");
+
+            int? tenantId = null;
+            string tenancyName = null;
+
+            if (!string.IsNullOrWhiteSpace(input.TenancyName))
+            {
+                tenancyName = input.TenancyName.Trim();
+                var tenant = await _tenantRepository.FirstOrDefaultAsync(t => t.TenancyName == tenancyName);
+                if (tenant == null || !tenant.IsActive)
+                    throw new UserFriendlyException($"Tenant '{tenancyName}' is not available.");
+                tenantId = tenant.Id;
+            }
+
+            // Act as the resolved tenant for the duration of the login so the login-attempt audit and the
+            // PersonId lookup below run in the correct tenant context (immune to the ambient token).
+            using (AbpSession.Use(tenantId, null))
+            {
+                var loginResult = await GetLoginResultAsync(input.UserNameOrEmailAddress, input.Password, tenancyName);
+                return await GetAuthenticateResultAsync(loginResult);
+            }
+        }
+
+        /// <summary>
+        /// Anonymous phone-to-username resolver for the password-reset flow. The framework reset
+        /// endpoints (<c>User/GetUserPasswordResetOptions</c>, <c>SendEmailLink</c>, <c>SendSmsOtp</c>)
+        /// are keyed by <b>username</b> (the member's email). When a member enters their phone number
+        /// instead of an email on the reset screen, the UI calls this to resolve the account username,
+        /// then proceeds exactly as the email path. Deliberately returns <b>only the username string</b>
+        /// (never person details) to keep the anonymous exposure minimal. Brand/tenant-scoped via the
+        /// tenancy name, consistent with the other methods on this service. Returns <c>null</c> when no
+        /// active account matches the number.
+        /// </summary>
+        [HttpGet]
+        [AbpAllowAnonymous]
+        public async Task<string> ResolveUsernameByPhoneAsync(string phone, string tenancyName = null)
+        {
+            if (string.IsNullOrWhiteSpace(phone))
+                return null;
+
+            var normalized = phone.Trim();
+
+            // If a brand is named explicitly, resolve within that tenant (immune to any ambient
+            // token/header), mirroring RegisterAsync / AuthenticateAsync. Otherwise fall through to
+            // the ambient tenant context — the brand plugin attaches the Abp.TenantId header on
+            // anonymous requests, exactly as the framework reset endpoints rely on.
+            if (!string.IsNullOrWhiteSpace(tenancyName))
+            {
+                var tenant = await _tenantRepository.FirstOrDefaultAsync(t => t.TenancyName == tenancyName.Trim());
+                if (tenant == null || !tenant.IsActive)
+                    return null;
+
+                using (AbpSession.Use(tenant.Id, null))
+                    return QueryUsernameByPhone(normalized);
+            }
+
+            return QueryUsernameByPhone(normalized);
+        }
+
+        /// <summary>Returns the account username for the member whose mobile number matches, or null. Username only.</summary>
+        private string QueryUsernameByPhone(string phone)
+        {
+            return _personRepository.GetAll()
+                .Where(p => (p.MobileNumber1 == phone || p.MobileNumber2 == phone) && p.User != null)
+                .Select(p => p.User.UserName)
+                .FirstOrDefault();
+        }
+
+        private async Task<ShaLoginResult<User>> GetLoginResultAsync(string usernameOrEmailAddress, string password, string tenancyName)
+        {
+            var loginManager = (ShaLoginManager<Tenant, Role, User>)(object)_logInManager;
+            var result = await loginManager.LoginAsync(usernameOrEmailAddress, password, null, tenancyName, true);
+            if (result.IsSuccess)
+                return result;
+
+            throw _loginResultTypeHelper.CreateExceptionForFailedLoginAttempt(result.Result, usernameOrEmailAddress, tenancyName);
+        }
+
+        private async Task<AuthenticateResultModel> GetAuthenticateResultAsync(ShaLoginResult<User> loginResult)
+        {
+            if (!loginResult.IsSuccess)
+                throw new ArgumentException("Can't create token for invalid login result", nameof(loginResult));
+
+            var utcNow = DateTime.UtcNow;
+            var expiresOn = utcNow.Add(_tokenAuthConfiguration.Expiration);
+            var accessToken = CreateAccessToken(CreateJwtClaims(loginResult.Identity), utcNow, expiresOn);
+
+            Guid? personId = null;
+            if (loginResult.User != null)
+            {
+                var pid = _personRepository.GetAll()
+                    .Where(p => p.User == loginResult.User)
+                    .OrderBy(p => p.CreationTime)
+                    .Select(p => p.Id)
+                    .FirstOrDefault();
+                if (pid != Guid.Empty)
+                    personId = pid;
+            }
+
+            return new AuthenticateResultModel
+            {
+                AccessToken = accessToken,
+                EncryptedAccessToken = GetEncryptedAccessToken(accessToken),
+                ExpireInSeconds = (int)_tokenAuthConfiguration.Expiration.TotalSeconds,
+                ExpireOn = expiresOn,
+                UserId = loginResult.User?.Id,
+                RequiredChangePassword = loginResult.User != null && loginResult.User.RequireChangePassword,
+                PersonId = personId
+            };
+        }
+
+        private string CreateAccessToken(IEnumerable<Claim> claims, DateTime validFrom, DateTime expiresOn)
+        {
+            var token = new JwtSecurityToken(
+                issuer: _tokenAuthConfiguration.Issuer,
+                audience: _tokenAuthConfiguration.Audience,
+                claims: claims,
+                notBefore: validFrom,
+                expires: expiresOn,
+                signingCredentials: _tokenAuthConfiguration.SigningCredentials);
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        private static List<Claim> CreateJwtClaims(ClaimsIdentity identity)
+        {
+            var claims = identity.Claims.ToList();
+            var nameIdClaim = claims.First(c => c.Type == ClaimTypes.NameIdentifier);
+            claims.AddRange(new[]
+            {
+                new Claim(JwtRegisteredClaimNames.Sub, nameIdClaim.Value),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64)
+            });
+            return claims;
+        }
+
+        private static string GetEncryptedAccessToken(string accessToken)
+        {
+            return SimpleStringCipher.Instance.Encrypt(accessToken, "gsKxGZ012HLL3MI5");
+        }
+    }
+}

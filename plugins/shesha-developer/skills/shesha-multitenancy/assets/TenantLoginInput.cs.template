@@ -1,0 +1,22 @@
+namespace {{MODULE_NAMESPACE}}.Application.Services.Accounts
+{
+    /// <summary>
+    /// Credentials for the tenant-aware login endpoint. <see cref="TenancyName"/> (the adminportal
+    /// brand key; null/empty = host) decides which tenant the user is
+    /// authenticated against — resolved server-side, so it is immune to any stale bearer token the
+    /// client attaches (an authenticated request would otherwise resolve the tenant from the token
+    /// claim and ignore the Abp.TenantId header).
+    /// </summary>
+    public class TenantLoginInput
+    {
+        public string UserNameOrEmailAddress { get; set; }
+
+        public string Password { get; set; }
+
+        /// <summary>
+        /// Tenancy name of the program to log into (matches the adminportal brand key). Null/empty
+        /// logs in against the host (e.g. the super-admin).
+        /// </summary>
+        public string TenancyName { get; set; }
+    }
+}
